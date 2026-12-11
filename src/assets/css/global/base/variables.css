@@ -1,0 +1,110 @@
+/* Basic variable definitions for color schemes */
+:root {
+  --gap: clamp(1rem, 6vw, 3rem);
+  --gutter: var(--space-m-l);
+  --transition-duration: 250ms;
+  --transition-timing: ease;
+  --tracking: -0.05ch;
+  --tracking-s: -0.075ch;
+  --tracking-wide: 0.05ch;
+  --stroke: 1px solid var(--color-bg-accent-2);
+
+  --gradient-rainbow: linear-gradient(90deg, #cf4662 10%, #fbbe25 30%, #62c95c 50%, #08bccb 75%, #a977d5 90%);
+  --gradient-conic: conic-gradient(
+    var(--color-teal) 0 28%,
+    var(--color-purple) 0 67%,
+    var(--color-navy) 0 100%
+  );
+  --gradient-stripes: linear-gradient(
+    45deg,
+    var(--color-dark) 0 75%,
+    var(--color-teal) 0 85%,
+    var(--color-purple) 0 92%,
+    var(--color-navy) 0 100%
+  );
+
+  --color-light: var(--color-gray-100);
+  --color-dark: var(--color-gray-900);
+  --color-mid: var(--color-gray-400);
+}
+
+/* Default / Light theme specific variables */
+:root,
+:root[data-theme='light'] {
+  --color-text: var(--color-gray-900);
+  --color-text-accent: var(--color-gray-800);
+  --color-text-accent-2: var(--color-gray-500);
+  --color-bg: white;
+  --color-bg-accent: var(--color-gray-100);
+  --color-bg-accent-2: var(--color-gray-200);
+  --color-bg-accent-3: var(--color-gray-300);
+  --color-teal-accent: var(--color-teal-100);
+  --color-teal-accent-2: var(--color-teal-800);
+  --color-teal-accent-3: var(--color-teal-300);
+  --color-teal-accent-4: var(--color-teal-600);
+  --color-teal-accent-5: var(--color-teal);
+  --color-teal-accent-6: var(--color-teal-800);
+  --color-purple-accent: var(--color-purple-100);
+  --color-purple-accent-2: var(--color-purple-800);
+  --color-purple-accent-3: var(--color-purple-300);
+  --color-purple-accent-4: var(--color-purple-600);
+  --color-purple-accent-5: var(--color-purple);
+
+  img {
+    filter: brightness(1);
+  }
+}
+
+/* Dark theme specific variables based on system preference */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: var(--color-gray-100);
+    --color-bg: var(--color-gray-800);
+    --color-text-accent: var(--color-gray-200);
+    --color-text-accent-2: var(--color-gray-300);
+    --color-bg-accent: var(--color-gray-900);
+    --color-bg-accent-2: var(--color-gray-700);
+    --color-bg-accent-3: var(--color-gray-600);
+    --color-teal-accent: var(--color-teal-800);
+    --color-teal-accent-2: var(--color-teal-300);
+    --color-teal-accent-3: var(--color-gray-100);
+    --color-teal-accent-4: var(--color-teal-400);
+    --color-teal-accent-5: var(--color-gray-900);
+    --color-teal-accent-6: var(--color-gray-800);
+    --color-purple-accent: var(--color-purple-800);
+    --color-purple-accent-2: var(--color-purple-300);
+    --color-purple-accent-3: var(--color-gray-100);
+    --color-purple-accent-4: var(--color-purple-400);
+    --color-purple-accent-5: var(--color-gray-900);
+
+    img {
+      filter: brightness(0.9);
+    }
+  }
+}
+
+/* Dark theme specific variables based on manual override */
+:root[data-theme='dark'] {
+  --color-text: var(--color-gray-100);
+  --color-bg: var(--color-gray-800);
+  --color-text-accent: var(--color-gray-200);
+  --color-text-accent-2: var(--color-gray-300);
+  --color-bg-accent: var(--color-gray-900);
+  --color-bg-accent-2: var(--color-gray-700);
+  --color-bg-accent-3: var(--color-gray-600);
+  --color-teal-accent: var(--color-teal-800);
+  --color-teal-accent-2: var(--color-teal-300);
+  --color-teal-accent-3: var(--color-gray-100);
+  --color-teal-accent-4: var(--color-teal-400);
+  --color-teal-accent-5: var(--color-gray-900);
+  --color-teal-accent-6: var(--color-gray-800);
+  --color-purple-accent: var(--color-purple-800);
+  --color-purple-accent-2: var(--color-purple-300);
+  --color-purple-accent-3: var(--color-gray-100);
+  --color-purple-accent-4: var(--color-purple-400);
+  --color-purple-accent-5: var(--color-gray-900);
+
+  img {
+    filter: brightness(0.9);
+  }
+}

@@ -1,0 +1,7 @@
+email: hello@example.com
+address: |-
+  Company Name
+  Street Address, Postal Code City, Country
+  VAT 0000000000
+platforms:
+  github: ""

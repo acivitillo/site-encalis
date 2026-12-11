@@ -1,0 +1,190 @@
+.button {
+  --button-bg: var(--color-text);
+  --button-color: color-mix(in oklab, var(--button-bg) 10%, var(--color-bg));
+  --button-hover-bg: color-mix(in oklab, var(--button-bg) 90%, var(--color-text));
+  --button-hover-color: color-mix(in oklab, var(--button-bg) 5%, var(--color-bg));
+  --button-border-width: var(--border-thickness);
+  --button-border-style: solid;
+  --button-border-color: var(--button-bg);
+  --button-hover-border-color: var(--button-hover-bg);
+  --button-font-weight: var(--font-regular);
+  --button-gap: var(--space-2xs);
+  --button-padding: var(--space-3xs) var(--space-s);
+  --button-font-size: var(--size-step-0);
+  --button-text-transform: none;
+  --button-radius: var(--border-radius-small);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--button-gap);
+  padding: var(--button-padding);
+  background: var(--button-bg);
+  color: var(--button-color);
+  border-width: var(--button-border-width);
+  border-style: var(--button-border-style);
+  border-color: var(--button-border-color);
+  border-radius: var(--button-radius);
+  text-decoration: none;
+  font-weight: var(--button-font-weight);
+  font-size: var(--button-font-size);
+  line-height: var(--leading-flat);
+  text-transform: var(--button-text-transform);
+  transition:
+    text-decoration var(--transition-duration) var(--transition-timing),
+    background-color var(--transition-duration) var(--transition-timing),
+    border-color var(--transition-duration) var(--transition-timing);
+}
+
+.button span,
+span.button {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.button:has(svg) {
+  --button-padding: var(--space-3xs) var(--space-xs) var(--space-3xs) var(--space-s);
+}
+
+.button svg {
+  block-size: var(--button-icon-size, 1.2cap);
+  flex: none;
+}
+
+/* Hover/focus/active */
+.button:hover,
+.button[aria-current='page'],
+.button[aria-pressed='true'],
+.button[data-state='active'] {
+  --_hover-bg: var(--button-hover-bg);
+  --_hover-color: var(--button-color);
+  --_hover-border-color: var(--button-hover-border-color);
+  background: var(--_hover-bg);
+  color: var(--_hover-color);
+  border-color: var(--_hover-border-color);
+}
+
+.button:focus {
+  outline-color: var(--button-outline-color, var(--button-border-color));
+}
+
+.button:active {
+  transform: scale(99%);
+}
+
+/*
+  Section theme default CTAs — must live in `blocks` layer (not variables),
+  or base `.button` custom props win and ignore --section-cta-*.
+*/
+[data-section-theme]
+  .button:not([data-button-variant]):not([data-small-button]):not([data-pill-button]):not(
+    [data-button-text]
+  ):not([data-ghost-button]) {
+  --button-bg: var(--section-cta-bg);
+  --button-color: var(--section-cta-color);
+  --button-hover-bg: var(--section-cta-hover-bg);
+  --button-border-color: var(--section-cta-bg);
+  --button-hover-border-color: var(--section-cta-hover-bg);
+  background: var(--button-bg);
+  color: var(--button-color);
+  border-color: var(--button-border-color);
+}
+
+/* Variants */
+.button[data-button-variant='neutral'] {
+  --button-bg: var(--color-gray-900);
+  --button-hover-bg: var(--color-gray-800);
+  --button-color: var(--color-gray-100);
+}
+
+[data-section-theme='gray-dark'] .button[data-button-variant='neutral'],
+[data-section-theme='teal-dark'] .button[data-button-variant='neutral'],
+[data-section-theme='navy'] .button[data-button-variant='neutral'] {
+  --button-bg: var(--color-gray-100);
+  --button-hover-bg: var(--color-gray-200);
+  --button-color: var(--color-gray-900);
+}
+
+.button[data-button-variant='teal'] {
+  --button-bg: var(--color-teal);
+  --button-hover-bg: var(--color-teal-600);
+  --button-color: var(--color-teal-100);
+}
+
+.button[data-button-variant='purple'] {
+  --button-bg: var(--color-purple);
+  --button-color: var(--color-purple-900);
+}
+
+.button[data-button-variant='navy'] {
+  --button-bg: var(--color-navy);
+  --button-color: var(--color-light);
+}
+
+.button[data-ghost-button] {
+  --button-bg: var(--color-bg);
+  --button-border-color: var(--color-text);
+  --button-color: var(--color-text);
+  --button-hover-color: var(--color-bg);
+}
+
+.button[data-ghost-button]:hover {
+  --_ghost-hover-bg: var(--button-bg);
+  --_ghost-hover-bg: color-mix(in oklab, var(--button-bg) 95%, var(--color-dark));
+  --_hover-bg: var(--_ghost-hover-bg);
+}
+
+.button[data-ghost-button][aria-current='page'],
+.button[data-ghost-button][aria-pressed='true'],
+.button[data-ghost-button][data-state='active'] {
+  --_hover-bg: var(--color-text);
+  --_hover-color: var(--color-bg);
+  --_hover-border-color: var(--color-text);
+}
+
+.button[data-small-button] {
+  --button-border-width: 2px;
+  --button-radius: var(--border-radius-small);
+  --button-font-size: var(--size-step-min-2);
+  --button-padding: var(--space-3xs) var(--space-2xs);
+  --button-text-transform: uppercase;
+  --button-font-weight: var(--font-medium);
+}
+
+.button[data-pill-button] {
+  --button-font-size: var(--size-step-min-2);
+  --button-radius: var(--border-radius-medium);
+  --button-bg: var(--color-bg-accent-2);
+  --button-color: var(--color-text);
+  --button-border-width: 0;
+  --button-padding: var(--space-4xs) var(--space-2xs);
+  --button-font-weight: var(--font-regular);
+  --button-text-transform: uppercase;
+}
+
+/* Radius variants */
+.button[data-button-radius='hard'] {
+  --button-radius: 0;
+}
+
+.button[data-button-text] {
+  --button-bg: transparent;
+  --button-color: var(--color-text);
+  --button-hover-color: var(--color-text);
+  --button-hover-bg: transparent;
+  --button-hover-border-color: transparent;
+
+  --button-text-decoration-color: transparent;
+  --button-text-decoration-thickness: 1px;
+  --button-text-decoration-offset: 0.2em;
+
+  text-decoration-line: underline;
+  text-decoration-color: var(--button-text-decoration-color);
+  text-decoration-thickness: var(--button-text-decoration-thickness);
+  text-underline-offset: var(--button-text-decoration-offset);
+}
+
+.button[data-button-text]:hover {
+  --button-text-decoration-color: var(--color-text);
+  --button-text-decoration-thickness: 1px;
+  --button-text-decoration-offset: 0.2em;
+}

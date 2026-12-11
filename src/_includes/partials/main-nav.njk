@@ -1,0 +1,114 @@
+<!-- toggle drawer / submenu in _data/meta.js -->
+{% set drawerNav = meta.navigation.drawerNav %}
+{% set subMenu = meta.navigation.subMenu %}
+
+<nav id="mainnav" class="mainnav" aria-label="{{ meta.navigation.ariaTop }}">
+  <ul class="cluster" role="list" data-no-flash>
+    {% for item in navigation.top %}
+      {% if item.submenu %}
+        <li class="relative">
+          <button
+            class="button nav-sublist-toggle"
+            data-button-text
+            aria-expanded="false"
+            aria-labelledby="mainnav-{{ loop.index }}"
+            aria-controls="mainnav-{{ loop.index }}-sub"
+            data-btn-submenu
+          >
+            <span>{{ item.text }}</span> {% svg "misc/chev-down" %}
+          </button>
+          <ul class="nav-sublist" id="mainnav-{{ loop.index }}-sub">
+            {% for subitem in item.submenu %}
+              <li>
+                <a
+                  class="nav-sublist__button | button block"
+                  data-button-text
+                  href="{{ subitem.url }}"
+                  {{
+                    helpers.getLinkActiveState(subitem.url, page.url)
+                    | safe
+                  }}
+                  ><span>{{ subitem.text }}</span></a
+                >
+              </li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% else %}
+        <li>
+          <a
+            class="button"
+            data-button-text
+            href="{{ item.url }}"
+            {{
+              helpers.getLinkActiveState(item.url,
+              page.url)
+              |
+              safe
+            }}
+            ><span>{{ item.text }}</span></a
+          >
+        </li>
+      {% endif %}
+    {% endfor %}
+    <li>
+      <a
+        class="button no-indicator"
+        href="{{ meta.book_call_link }}"
+        target="blank"
+        data-button-variant="teal"
+      >
+        <span>{{ meta.book_call }}</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+{% if drawerNav %}
+  <!-- template element holding a button that needs to be injected when JavaScript is finally available. -->
+  <!-- based on solution by Manuel Matuzovic, https://web.dev/website-navigation/ and the Web Accessibility Cookbook -->
+  <!-- see also: https://kittygiraudel.com/2022/09/30/templating-in-html/ -->
+
+  <template id="burger-template">
+    <button
+      class="nav-drawer-toggle | cluster"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mainnav"
+      class="cluster"
+      data-btn-drawer
+    >
+      <span>{{ meta.navigation.navLabel }}</span>
+
+      <svg
+        width="1em"
+        height="1em"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </svg>
+    </button>
+  </template>
+{% endif %}
+
+{% if drawerNav %}
+  {% css "local" %}
+    {% include "css/nav-main-drawer-cls.css" %}
+  {% endcss %}
+
+  {% js "defer" %}
+    {% include "scripts/nav-drawer.js" %}
+  {% endjs %}
+{% endif %}
+
+{% if subMenu %}
+  {% js "defer" %}
+    {% include "scripts/nav-sub.js" %}
+  {% endjs %}
+{% endif %}

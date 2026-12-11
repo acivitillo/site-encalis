@@ -1,0 +1,66 @@
+---
+title: Insights
+description: Articles, notes and updates.
+layout: modular
+permalink: insights/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}index.html
+bodyClass: insights
+footerSpace: mt-2xl
+pagination:
+  data: collections.allPosts
+  size: 6
+sections:
+  - type: hero
+    internal_name: Hero
+    title: Insights
+    subtitle: Articles, notes and updates.
+    button_text: ''
+    button_target: ''
+    preset_image: ''
+    image: ./src/assets/images/backgrounds/background-06.jpg
+    image_alt: Insights
+    video: null
+    appearance:
+      theme: background-default
+      accent: default
+      align: center
+      height: default
+      background: teal-800
+      content_block: center
+      divider: divider/soft
+      divider_class: ''
+    region_space: xl-2xl
+  - type: tags
+    internal_name: ''
+    title: Browse by topic
+    appearance:
+      theme: background-default
+      accent: default
+      align: left
+      width: feature
+      drop_block_spacing: true
+    intro: ''
+  - type: posts
+    internal_name: Posts
+    title: ''
+    appearance:
+      theme: background-default
+      accent: default
+      align: left
+      width: feature
+      count: 3
+      listing: true
+      show_tags: true
+      card_layout: '2'
+    intro: ''
+    title_href: /insights/
+  - type: form
+    internal_name: Newsletter
+    title: ''
+    appearance:
+      theme: background-accent
+      accent: default
+      align: left
+      width: content
+      drop_block_spacing: true
+    intro: ''
+---

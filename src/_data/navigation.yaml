@@ -1,0 +1,26 @@
+top:
+  - text: About
+    url: /about/
+  - text: Services
+    url: ''
+    submenu:
+      - text: Service One
+        url: /solutions/service-one/
+      - text: Service Two
+        url: /solutions/service-two/
+  - text: Resources
+    url: ''
+    submenu:
+      - text: Insights
+        url: /insights/
+      - text: Case Studies
+        url: /case-studies/
+  - text: Careers
+    url: /careers/
+bottom:
+  - text: Subscribe to Newsletter
+    url: /subscribe/
+  - text: Imprint
+    url: /imprint/
+  - text: Privacy
+    url: /privacy/

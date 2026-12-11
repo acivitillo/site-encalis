@@ -1,0 +1,178 @@
+{
+  "title": "Colors",
+  "description": "Hex color codes that can be shared, cross-platform. They can be converted at point of usage, such as HSL for web or CMYK for print. neutral and colors are converted to color scales, fixedColors are kept as they are",
+  "items": [
+    {
+      "name": "Gray 100",
+      "value": "#f5f5f5"
+    },
+    {
+      "name": "Gray 200",
+      "value": "#dedede"
+    },
+    {
+      "name": "Gray 300",
+      "value": "#aeaeae"
+    },
+    {
+      "name": "Gray 400",
+      "value": "#808081"
+    },
+    {
+      "name": "Gray 500",
+      "value": "#636364"
+    },
+    {
+      "name": "Gray 600",
+      "value": "#474849"
+    },
+    {
+      "name": "Gray 700",
+      "value": "#3a3a3b"
+    },
+    {
+      "name": "Gray 800",
+      "value": "#2d2e2f"
+    },
+    {
+      "name": "Gray 900",
+      "value": "#242425"
+    },
+    {
+      "name": "Purple 100",
+      "value": "#f1efff"
+    },
+    {
+      "name": "Purple 200",
+      "value": "#eae5ff"
+    },
+    {
+      "name": "Purple 300",
+      "value": "#cfc5ff"
+    },
+    {
+      "name": "Purple 400",
+      "value": "#ada0f7"
+    },
+    {
+      "name": "Purple 500",
+      "value": "#8675d3"
+    },
+    {
+      "name": "Purple 600",
+      "value": "#6451ab"
+    },
+    {
+      "name": "Purple 700",
+      "value": "#4e3a92"
+    },
+    {
+      "name": "Purple 800",
+      "value": "#3e2e75"
+    },
+    {
+      "name": "Purple 900",
+      "value": "#170c35"
+    },
+    {
+      "name": "Teal 100",
+      "value": "#e4f6f8"
+    },
+    {
+      "name": "Teal 200",
+      "value": "#c9f4fa"
+    },
+    {
+      "name": "Teal 300",
+      "value": "#92e0ea"
+    },
+    {
+      "name": "Teal 400",
+      "value": "#61beca"
+    },
+    {
+      "name": "Teal 500",
+      "value": "#1e97a4"
+    },
+    {
+      "name": "Teal 600",
+      "value": "#00737f"
+    },
+    {
+      "name": "Teal 700",
+      "value": "#005b68"
+    },
+    {
+      "name": "Teal 800",
+      "value": "#004953"
+    },
+    {
+      "name": "Teal 900",
+      "value": "#001c22"
+    },
+    {
+      "name": "Navy 100",
+      "value": "#f0f0ff"
+    },
+    {
+      "name": "Navy 200",
+      "value": "#e6e7ff"
+    },
+    {
+      "name": "Navy 300",
+      "value": "#c9caff"
+    },
+    {
+      "name": "Navy 400",
+      "value": "#a6a5ec"
+    },
+    {
+      "name": "Navy 500",
+      "value": "#7e7cc7"
+    },
+    {
+      "name": "Navy 600",
+      "value": "#5c59a0"
+    },
+    {
+      "name": "Navy 700",
+      "value": "#474287"
+    },
+    {
+      "name": "Navy 800",
+      "value": "#38346d"
+    },
+    {
+      "name": "Navy 900",
+      "value": "#141030"
+    },
+    {
+      "name": "Purple",
+      "value": "#9484E3"
+    },
+    {
+      "name": "Purple Subdued",
+      "value": "#9488d4"
+    },
+    {
+      "name": "Teal",
+      "value": "#0E909D"
+    },
+    {
+      "name": "Teal Subdued",
+      "value": "#3b8d97"
+    },
+    {
+      "name": "Navy",
+      "value": "#1F1254"
+    },
+    {
+      "name": "Navy Subdued",
+      "value": "#1e184a"
+    },
+    {
+      "name": "Navy Dark",
+      "value": "#090632"
+    }
+  ]
+}

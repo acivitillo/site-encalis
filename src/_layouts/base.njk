@@ -1,0 +1,66 @@
+{% set assetHash = helpers.random() %}
+
+<!doctype html>
+<html lang="{{ meta.lang }}">
+  <!-- The order of elements in the head follows recommendations by Harry Roberts. learn more here: https://www.youtube.com/watch?v=MHyAOZ45vnU -->
+
+  <head>
+    <!-- 1 charset/viewport -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 2 title -->
+    <title>
+      {%- if title -%}
+        {{- title -}}
+      {%- else -%}
+        {{- meta.siteName -}}
+      {%- endif -%}
+    </title>
+
+    <base href="{{ page.url }}" />
+
+    <!-- 3 synchronous js  -->
+    {% include "head/js-inline.njk" %}
+
+    <!-- 4 schema settings -->
+    {% include "head/schema.njk" %}
+
+    <!-- 5 CSS  -->
+    <!-- <link rel="stylesheet" href="/assets/css/global.css?{{ assetHash }}" /> -->
+    {% include "head/css-inline.njk" %}
+
+    <!-- 6 preloads  -->
+    {% include "head/preloads.njk" %}
+
+    <!-- 7 defer  -->
+    {% include "head/js-defer.njk" %}
+    {% if meta.plausible_domain %}
+      <script defer data-domain="{{ meta.plausible_domain }}" src="https://plausible.io/js/script.js"></script>
+    {% endif %}
+
+    <!-- 8 meta tags, icons, open graph etc.  -->
+    {% include "head/meta-info.njk" %}
+  </head>
+
+  <body class="{{ layout }} {{ bodyClass }}">
+    {% include "partials/header.njk" %}
+
+    <main id="main" class="{{ mainClass }}" data-pagefind-body>
+      {%- if draft -%}
+        <div class="uppercase text-center bg-purple-600 text-teal-100 font-regular text-step-min-2">
+          [draft - not published in production]
+        </div>
+      {%- endif %}
+      {{ content | safe }}
+    </main>
+
+    {% include "partials/footer.njk" %}
+    {% include "partials/consent-banner.njk" %}
+  </body>
+</html>
+
+{% js "defer" %}
+  {% include "scripts/consent.js" %}
+  {% include "scripts/book-call-click.js" %}
+{% endjs %}

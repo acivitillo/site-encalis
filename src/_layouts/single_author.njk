@@ -1,0 +1,81 @@
+---
+layout: base
+---
+
+<div class="prose region wrapper flow" style="--region-space-top: var(--space-xl-2xl)">
+  <div class="sidebar" style="--sidebar-target-width: 12rem; --sidebar-content-min-width: 55%;">
+    {% image "." + image, "", null, "eager", null, "rounded-full aspect-1 object-cover" %}
+
+    <div class="flow">
+      <header class="repel">
+        <div>
+          <h1 class="text-step-3">{{ name }}</h1>
+          {% if role %}<p class="font-bold text-step-min-1">{{ role }}</p>{% endif %}
+        </div>
+
+        {% if linkedin %}
+          <a class="no-indicator" href="{{ linkedin }}" rel="me">
+            {% svg 'platform/linkedin', "LinkedIn", "text-pink text-step-2" %}
+          </a>
+        {% endif %}
+      </header>
+
+      {% if description_long %}
+        {{ description_long | markdownFormat | safe }}
+      {% endif %}
+
+      {% set expertiseList = expertise or [] %}
+      {% set technologiesList = technologies or [] %}
+      {% if expertiseList.length or technologiesList.length %}
+        <div class="grid gutter-s">
+          {% if expertiseList.length %}
+            <article class="prose border p-2xs rounded-medium flow">
+              <h2 class="text-step-0">Expertise</h2>
+              <ul class="text-step-min-1 flow-space-xs" style="--list-padding: var(--space-4xs);">
+                {% for item in expertiseList %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </article>
+          {% endif %}
+          {% if technologiesList.length %}
+            <article class="border p-2xs rounded-medium flow ">
+              <h2 class="text-step-0 ">Technologies</h2>
+              <div class="cluster gutter-3xs text-step-min-1 flow-space-xs">
+                {% for item in technologiesList %}
+                  <span class="button" data-small-button data-pill-button>{{ item }}</span>
+                {% endfor %}
+              </div>
+            </article>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% set authorPosts = [] %}
+  {% for post in collections.allPosts %}
+    {% if post.data.author == name %}
+      {% set authorPosts = (authorPosts.push(post), authorPosts) %}
+    {% endif %}
+  {% endfor %}
+
+  {% if authorPosts.length > 0 %}
+    <h2 class="text-step-0">Latest blog posts:</h2>
+
+    <ul>
+      {% for post in authorPosts %}
+        <li>
+          <a href="{{ post.url }}">{{ post.data.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% set formWidth = "full" %}
+  {% include "partials/hubspot-form.njk" %}
+  <p>
+    <a class="button" href="/author/" data-small-button data-pill-button>
+      {% svg 'misc/arrow' %} All authors</a
+    >
+  </p>
+</div>

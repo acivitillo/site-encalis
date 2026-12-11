@@ -1,0 +1,182 @@
+.custom-hero {
+  --custom-hero-bg: var(--color-teal-800);
+
+  display: grid;
+  grid-template-columns: 1fr;
+  place-content: center;
+  /* Peek / separator = section theme; media layer uses --custom-hero-bg */
+  background: var(--section-bg, var(--custom-hero-bg));
+  color: var(--section-text);
+}
+
+/* Only intentional layers stack — not every accidental descendant */
+.custom-hero > :is(picture, .custom-hero__video-container, .custom-hero__content, .seperator) {
+  grid-column: full;
+  grid-column-start: 1;
+  grid-row-start: 1;
+}
+
+.custom-hero .wrapper > * {
+  grid-column: content-start / feature-end;
+  z-index: 1;
+}
+
+.custom-hero > .seperator {
+  align-self: end;
+  z-index: 1;
+}
+
+/* -------------------- content --------------------  */
+.custom-hero__content {
+  display: grid;
+  place-content: center;
+  background-color: transparent;
+  color: var(--section-text);
+}
+
+.custom-hero__content h1 {
+  font-weight: var(--font-regular);
+  text-wrap: pretty;
+  line-height: var(--leading-flat);
+  color: var(--section-text);
+}
+
+.custom-hero__content em {
+  color: var(--section-accent);
+  font-style: normal;
+}
+
+.custom-hero .wrapper :is(p, h1) {
+  color: var(--section-text);
+}
+
+.custom-hero .wrapper :is(.flow, .flow p) {
+  color: var(--section-text-muted);
+}
+
+.custom-hero .wrapper > h1,
+.custom-hero .wrapper > h1 :is(em, strong) {
+  color: var(--section-text);
+}
+
+.custom-hero .wrapper > h1 em {
+  color: var(--section-accent);
+}
+
+/* -------------------- media --------------------  */
+
+.custom-hero :is(picture, .custom-hero__video-container) {
+  --flow-space: 0;
+  background: var(--custom-hero-bg);
+  mix-blend-mode: darken;
+  overflow: hidden;
+}
+
+:root[data-theme='dark'] .custom-hero :is(picture, .custom-hero__video-container) {
+  mix-blend-mode: darken;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .custom-hero :is(picture, .custom-hero__video-container) {
+    mix-blend-mode: darken;
+  }
+}
+
+.custom-hero :is(img, .custom-hero__video) {
+  inline-size: 100%;
+  object-fit: cover;
+  aspect-ratio: 1 / 3;
+  mix-blend-mode: multiply;
+}
+
+@media screen(md) {
+  .custom-hero :is(img, .custom-hero__video) {
+    aspect-ratio: 1;
+  }
+}
+
+@media screen(max) {
+  .custom-hero :is(img, .custom-hero__video) {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+[data-theme='light'] .custom-hero :is(img, .custom-hero__video) {
+  filter: grayscale(100%) brightness(0.7) opacity(0.3) contrast(200%);
+}
+
+[data-theme='dark'] .custom-hero :is(img, .custom-hero__video) {
+  filter: grayscale(100%) brightness(0.7) opacity(0.5) contrast(200%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .custom-hero :is(img, .custom-hero__video) {
+    filter: grayscale(100%) brightness(0.7) opacity(0.5) contrast(200%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-hero[data-hero-media='video'] .custom-hero__video {
+    display: none;
+  }
+}
+
+.home .custom-hero :is(img, .custom-hero__video) {
+  filter: grayscale(100%) brightness(1) opacity(0.6) contrast(150%);
+  object-position: top right;
+}
+
+/* -------------------- variants --------------------  */
+
+.custom-hero[data-hero-content-inline='left'] .wrapper > * {
+  justify-self: start;
+  text-align: start;
+}
+
+.custom-hero[data-hero-content-inline='center'] .wrapper > * {
+  justify-self: center;
+  text-align: center;
+}
+
+.custom-hero[data-hero-content-inline='right'] .wrapper > * {
+  justify-self: end;
+  text-align: end;
+}
+
+.custom-hero[data-hero-content-block='top'] .custom-hero__content {
+  align-content: start;
+}
+
+.custom-hero[data-hero-content-block='center'] .custom-hero__content {
+  align-content: center;
+}
+
+.custom-hero[data-hero-content-block='bottom'] .custom-hero__content {
+  align-content: end;
+}
+
+.custom-hero[data-hero-height='default'] :is(picture, .custom-hero__video) {
+  block-size: max(35rem, 50vh);
+}
+
+.custom-hero[data-hero-height='tall'] :is(picture, .custom-hero__video) {
+  block-size: max(40rem, 65vh);
+}
+
+.custom-hero[data-hero-height='cover'] :is(picture, .custom-hero__video) {
+  block-size: max(45rem, 95vh);
+}
+
+@media screen(md) {
+  .custom-hero[data-hero-height='default'] :is(picture, .custom-hero__video) {
+    max-block-size: 50vh;
+  }
+
+  .custom-hero[data-hero-height='tall'] :is(picture, .custom-hero__video) {
+    max-block-size: 65vh;
+  }
+
+  .custom-hero[data-hero-height='cover'] :is(picture, .custom-hero__video) {
+    max-block-size: 95vh;
+  }
+}

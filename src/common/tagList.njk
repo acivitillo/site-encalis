@@ -1,0 +1,37 @@
+---
+layout: tags
+pagination:
+  data: collections.tagPages
+  size: 1
+  alias: tagPage
+permalink: /tags/{{ tagPage.tag | slugify }}/
+eleventyComputed:
+  title: '{{ meta.blog.tagSingle }}: {{ tagPage.tag }}'
+---
+
+<custom-masonry layout="thirds" >
+  {% set itemList = tagPage.posts %}
+  {% for item in itemList %}
+
+		{% include "partials/card-tag.njk" %}
+  {% endfor %}
+</custom-masonry>
+
+<h2>{{ meta.blog.tagMore }}</h2>
+
+<div class="taglist | my-s-m cluster gutter-3xs" role="list">
+  {% for tag in collections.tagList %}
+      <a
+        href="/tags/{{ tag | slugify }}/"
+        class="button" data-small-button data-ghost-button
+        {{
+          helpers.getLinkActiveState('/tags/' + tag | slugify + '/',
+          page.url)
+          |
+          safe
+        }}
+      >
+        <span>{{ tag }}</span>
+      </a>
+  {% endfor %}
+</div>

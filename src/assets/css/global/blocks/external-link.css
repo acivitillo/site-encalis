@@ -1,0 +1,23 @@
+a[href^='http']:not([href*='localhost:8080']):not(.button) {
+  padding-inline-end: 0.8em;
+}
+
+a[href^='http']:not([href*='localhost:8080']):not(.button):not(.no-indicator)::after,
+a[href^='http'].button:not(.no-indicator) span::after {
+  position: absolute;
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  background-image: url('/assets/images/template/external.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 60% auto;
+  content: '(external link)';
+  overflow: hidden;
+  white-space: nowrap;
+  text-indent: 1em;
+}
+a[href^='http'].button span::after {
+  background-position: 100%;
+  background-size: 70% auto;
+}

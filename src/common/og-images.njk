@@ -1,0 +1,86 @@
+---
+fontDisplay: "'IBM Plex Sans', 'Clear Sans', Ubuntu" # needed created in local development, font must be installed on your system.
+fontBody: "'IBM Plex Sans', 'Clear Sans', Ubuntu" # needed created in local development, font must be installed on your system.
+background: '#f5f5f6'
+text: '#262627'
+subdued: '#808081'
+accent: '#4B5563'
+horizontalStartingPoint: 250
+siteUrl: 'example.com'
+pagination:
+  data: collections.posts
+  size: 1
+  alias: post
+permalink: '/assets/og-images/{{ post.data.title | slugify }}-preview.svg'
+eleventyExcludeFromCollections: true
+---
+
+<svg
+  width="1200"
+  height="630"
+  viewBox="0 0 1200 630"
+  version="1.1"
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+  {% set titleInLines = post.data.title | splitlines(22) %}
+  {% set numberOfLines = titleInLines.length %}
+  {% if numberOfLines == 1 %}
+    {% set verticalStartingPoint = 340 %}
+    {% elseif numberOfLines == 2 %}
+    {% set verticalStartingPoint = 290 %}
+    {% elseif numberOfLines == 3 %}
+    {% set verticalStartingPoint = 250 %}
+    {% elseif numberOfLines == 4 %}
+    {% set verticalStartingPoint = 210 %}
+    {% elseif numberOfLines == 5 %}
+    {% set verticalStartingPoint = 170 %}
+  {% endif %}
+
+
+  <rect width="1200" height="630" fill="{{ background }}" />
+  <line x1="0" y1="602.5" x2="1200" y2="602.5" stroke="{{ accent }}" stroke-width="3" />
+
+  <!-- if you need to darken or lighten your bg -->
+
+
+  <!-- date -->
+  <text
+    font-family="{{ fontBody }}, sans-serif"
+    font-size="24"
+    font-weight="500"
+    fill="{{ accent }}"
+    letter-spacing="-1"
+  >
+    <tspan x="{{ horizontalStartingPoint }}" y="{{ verticalStartingPoint - 120 }}">
+      {{ post.date | formatDate('DD / MM / YYYY') }}
+    </tspan>
+  </text>
+
+  <!-- title -->
+  <text
+    id="text"
+    font-family="{{ fontDisplay }}, sans-serif"
+    font-size="58"
+    font-weight="500"
+    fill="{{ text }}"
+    letter-spacing="-3"
+  >
+    {% for line in titleInLines %}
+      <tspan x="{{ horizontalStartingPoint }}" y="{{ verticalStartingPoint - 20 + loop.index0 * 65 }}"> {{ line }} </tspan>
+    {% endfor %}
+  </text>
+
+  <!-- sitename / url -->
+  <text
+    font-family="{{ fontBody }}, sans-serif"
+    font-size="24"
+    font-weight="500"
+    fill="{{ subdued }}"
+    letter-spacing="-0.5"
+  >
+    <!-- <tspan x="160" y="580">{{ meta.siteName }} · {{ meta.url | replace("https://", "") | replace("http://", "") }}</tspan> -->
+    <tspan x="{{ horizontalStartingPoint }}" y="580">{{ meta.siteName }} · {{ siteUrl }}</tspan>
+  </text>
+</svg>
+

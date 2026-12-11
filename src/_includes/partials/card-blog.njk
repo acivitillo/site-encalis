@@ -1,0 +1,27 @@
+{% set headingLevel = headingLevel | default("h2") %}
+{% set definedDate = definedDate | default(item.date) %}
+{% set showTags = showTags | default(true) %}
+{% set showDate = showDate | default(true) %}
+
+<custom-card clickable>
+  <{{ headingLevel }} class="text-step-1" slot="headline">
+    <a href="{{ item.url | url }}">{{ item.data.title }}</a>
+  </{{ headingLevel }}>
+  {% if showDate %}
+    <span class="text-teal uppercase font-medium" slot="date"> {% include "partials/date.njk" %} </span>
+  {% endif %}
+  {% if showTags and item.data.tags.length > 1 %}
+    <div slot="tag" class="cluster gutter-2xs">
+      {% for tag in item.data.tags %}
+        {% if tag != "posts" and tag != "case-studies" %}
+          <span class="button" data-pill-button>{{ tag }}</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div slot="content" webc:nokeep>{{ item.data.description | markdownFormat | safe }}</div>
+</custom-card>
+
+{% css "local" %}
+  {% include "css/custom-card.css" %}
+{% endcss %}

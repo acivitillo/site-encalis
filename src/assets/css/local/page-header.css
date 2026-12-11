@@ -1,0 +1,96 @@
+.page-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  --custom-hero-bg: var(--color-teal-800);
+  color: var(--section-text);
+}
+
+/* Underlay so wash fills the full band when content outgrows the media layer */
+.page-header[data-hero-background] {
+  background-color: var(--custom-hero-bg);
+}
+
+.page-header:not([data-hero-background]) {
+  background-color: var(--section-bg);
+}
+
+/* Only intentional layers stack — not every accidental descendant */
+.page-header > :is(picture, .seperator, div) {
+  grid-column: full;
+  grid-column-start: 1;
+  grid-row-start: 1;
+}
+
+.page-header > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.page-header picture {
+  --flow-space: 0;
+  position: relative;
+  align-self: stretch;
+  min-block-size: max(25rem, 50vh);
+  background: var(--custom-hero-bg);
+  mix-blend-mode: darken;
+  overflow: hidden;
+}
+
+.page-header img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) brightness(0.5) opacity(0.3) contrast(200%);
+  mix-blend-mode: multiply;
+}
+
+[data-theme='light'] .page-header img {
+  filter: grayscale(100%) brightness(0.5) opacity(0.3) contrast(200%);
+}
+
+[data-theme='dark'] .page-header img {
+  filter: grayscale(100%) brightness(0.7) opacity(0.5) contrast(200%);
+}
+
+.page-header .wrapper > * {
+  grid-column: content-start / feature-end;
+  z-index: 1;
+}
+
+/* Center only when the wrapper is centered — left keeps a shared start edge */
+.page-header .wrapper.text-center > * {
+  justify-self: center;
+  text-align: center;
+}
+
+.page-header .wrapper:not(.text-center) > * {
+  justify-self: start;
+}
+
+.section.page-header > .seperator {
+  z-index: 1;
+}
+
+.section.page-header > .seperator--top {
+  align-self: start;
+  transform: translateY(0);
+}
+
+.section.page-header > .seperator--bottom,
+.section.page-header > .seperator:not(.seperator--top) {
+  align-self: end;
+  transform: rotate(180deg) translateY(-1px);
+}
+
+.page-header .wrapper > :is(p, h1, h2, h3) {
+  color: var(--section-text);
+}
+
+.page-header .wrapper :is(.flow, .flow p) {
+  color: var(--section-text-muted);
+}

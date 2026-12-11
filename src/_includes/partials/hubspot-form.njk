@@ -1,0 +1,67 @@
+{% set formWidth = formWidth | default("content") %}
+
+{% if formLayout == "section" %}
+<aside class="newsletter">
+{% else %}
+<aside class="newsletter | {{ formWidth }} wrapper">
+{% endif %}
+  <div class="flow">
+    <h2>{{ meta.newsletter_title }}</h2>
+    <form data-hubspot class="flow">
+      <label class="form-control gutter-xs text-step-min-1">
+        <input type="checkbox" name="consent" required />
+        {{ meta.newsletter_consent_message | markdownFormat | safe }}
+      </label>
+
+      <div class="flow gutter-xs">
+        <div class="sidebar">
+          <label for="firstname">First Name</label>
+          <input type="text" name="firstname" id="firstname" autocomplete="given-name" placeholder="" />
+        </div>
+        <div class="sidebar">
+          <label for="lastname">Last Name</label>
+          <input type="text" name="lastname" id="lastname" autocomplete="family-name" placeholder="" />
+        </div>
+        <div class="sidebar">
+          <label for="company">Company Name</label>
+          <input type="text" name="company" id="company" autocomplete="organization" placeholder="" />
+        </div>
+
+        <div class="sidebar email" data-direction="rtl">
+          <div class="flow">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              autocomplete="email"
+              placeholder=""
+              required
+              class="no-right-line"
+            />
+          </div>
+
+          <button class="button" type="submit" data-button-variant="teal"><span>Submit</span></button>
+        </div>
+      </div>
+    </form>
+
+    <div data-hubspot-message>
+      <div data-hubspot-success class="hidden">{{ meta.newsletter_success_message }}</div>
+      <div data-hubspot-error class="hidden">{{ meta.newsletter_error_message }}</div>
+      <div data-hubspot-consent-error class="hidden">{{ meta.newsletter_consent_required }}</div>
+    </div>
+
+    <p class="text-step-min-1 text-theme-mid">
+      Asterisk (<span class="text-pink">*</span>) indicates required fields.
+    </p>
+  </div>
+</aside>
+
+{% css "local" %}
+  {% include "css/form.css" %}
+{% endcss %}
+
+{% js "defer" %}
+  {% include "scripts/hubspot-submission.js" %}
+{% endjs %}

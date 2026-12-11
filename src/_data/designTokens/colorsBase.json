@@ -1,0 +1,44 @@
+{
+  "title": "Colors",
+  "description": "Hex color codes that can be shared, cross-platform. They can be converted at point of usage, such as HSL for web or CMYK for print. neutral and colors are converted to color scales, fixedColors are kept as they are",
+  "shades_neutral": [
+    {
+      "name": "Gray",
+      "value": "#939498"
+    }
+  ],
+  "shades_vibrant": [
+    {
+      "name": "Purple",
+      "value": "#9484E3"
+    },
+    {
+      "name": "Teal",
+      "value": "#0E909D"
+    },
+    {
+      "name": "Navy",
+      "value": "#1F1254"
+    }
+  ],
+  "light_dark": [
+    {
+      "name": "Purple",
+      "value": "#9484E3"
+    },
+    {
+      "name": "Teal",
+      "value": "#0E909D"
+    },
+    {
+      "name": "Navy",
+      "value": "#1F1254"
+    }
+  ],
+  "standalone": [
+    {
+      "name": "Navy Dark",
+      "value": "#090632"
+    }
+  ]
+}
