@@ -7,7 +7,6 @@ nav:
   - {text: For Finance, url: '#top', switch: true}  # arrow opens navigation.landings
   - {text: The problem, url: '#the-problem'}
   - {text: The solution, url: '#the-solution'}
-  - {text: The process, url: '#the-process'}
   - {text: The certified numbers, url: '#the-certified-numbers'}
   - {text: The success criteria, url: '#the-success-criteria'}
   - {text: FAQ, url: '#faq'}
@@ -74,33 +73,6 @@ solution:
     - [Working capital, 'AR aging, DSO, AP, inventory']
     - [BI and ad-hoc analysis, 'Any number, any slice']
     - [E-invoicing, Master data that clears first time]
-
-method:
-  eyebrow: The process
-  title: Collect. Validate. Distribute.
-  lead: Agents do the work. Your team steps in only to decide.
-  # Label shown above all three steps
-  band: Continuously · every day, or as often as you need
-  steps:
-    - num: '01'
-      title: Collect
-      # roles: [label, text] pairs; the first is the agents, the second your people
-      roles:
-        - [Agents, "Connect each entity's systems, map them to your group chart and definitions, and find errors at the source."]
-        - [Your team, Steps in only when a new mapping or a correction needs approval.]
-      see: Every entity collected. New ones join in days.
-    - num: '02'
-      title: Validate
-      roles:
-        - [Agents, Reconcile every number to the ledger and check it against the rules you agreed.]
-        - [Your team, 'Steps in only when a check fails: the owner of the number decides the fix.']
-      see: Validated numbers, traceable line by line.
-    - num: '03'
-      title: Distribute
-      roles:
-        - [Agents, 'Send your book and bill, CPM loads and analysis data on schedule, into the tools you already use.']
-        - [Your team, Works from numbers it can trust. Finance re-certifies every period.]
-      see: 'One set of numbers in your CPM, BI and board pack, right every morning.'
 
 matrix:
   eyebrow: The certified numbers
@@ -215,9 +187,6 @@ landingFooter:
 
 <!-- Solution -->
 {{ lp.solution(solution) }}
-
-<!-- Method -->
-{{ lp.method(method) }}
 
 <!-- Matrix -->
 {{ lp.matrix(matrix) }}
