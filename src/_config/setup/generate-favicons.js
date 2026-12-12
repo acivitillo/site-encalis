@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 import {sharpsToIco} from 'sharp-ico';
-import {pathToSvgLogo} from '../../_data/meta.js';
+import {pathToSvgLogo, pathToSvgFavicon} from '../../_data/meta.js';
 
 async function createFavicons() {
   const outputDir = 'src/assets/images/favicon';
@@ -10,8 +10,8 @@ async function createFavicons() {
   // Get the SVG logo
   const svgBuffer = fs.readFileSync(pathToSvgLogo);
 
-  // SVG icon
-  fs.writeFileSync(`${outputDir}/favicon.svg`, svgBuffer);
+  // SVG icon: transparent, follows the browser's light/dark mode
+  fs.copyFileSync(pathToSvgFavicon, `${outputDir}/favicon.svg`);
 
   // PNG icons
   await sharp(svgBuffer).resize(192, 192).toFile(`${outputDir}/icon-192x192.png`);

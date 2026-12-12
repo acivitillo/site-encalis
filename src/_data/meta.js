@@ -19,10 +19,11 @@ export const creator = {
   website: 'https://www.lenesaile.com',
   social: 'https://front-end.social/@lene'
 };
-export const pathToSvgLogo = 'src/assets/svg/brand/logo-spaced.svg'; // used for favicon generation
-export const themeColor = '#111827'; //  Manifest: defines the default theme color for the application
+export const pathToSvgLogo = 'src/assets/svg/brand/logo-spaced.svg'; // light tile: PNG/ICO/app icons
+export const pathToSvgFavicon = 'src/assets/svg/brand/favicon.svg'; // transparent, light/dark aware: favicon.svg
+export const themeColor = '#faf8f7'; //  Manifest: defines the default theme color for the application
 export const themeLight = '#fbfaf7'; // used for meta tag theme-color, if light colors are prefered. best use value set for light bg
-export const themeDark = '#111827'; // used for meta tag theme-color, if dark colors are prefered. best use value set for dark bg
+export const themeDark = '#1c1a1b'; // used for meta tag theme-color, if dark colors are prefered. best use value set for dark bg
 export const opengraph_default = '/assets/images/template/opengraph-default.jpg'; // fallback/default meta image
 export const opengraph_default_alt =
   'Visible content: encalis'; // alt text for default meta image"

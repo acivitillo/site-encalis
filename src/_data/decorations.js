@@ -14,6 +14,7 @@ const EXCLUDE = new Set([
   'logo-line',
   'logo-type',
   'logo-spaced',
+  'favicon',
   'symbol',
   'symbol-spaced'
 ]);

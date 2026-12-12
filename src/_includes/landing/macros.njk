@@ -209,6 +209,124 @@
 </section>
 {% endmacro %}
 
+{#- Matrix: rows of numbers or domains × columns of dimensions or systems, scored r/p/m/-.
+    Optional m.id (default the-certified-numbers) and m.head: [first column title, second column title]. -#}
+{% macro matrix(m) %}
+{%- set cellLabels = { r: 'Ready', p: 'Needs preparation', m: 'Missing' } -%}
+<section id="{{ m.id or 'the-certified-numbers' }}" class="lp-section">
+  <div class="wrap">
+    <p class="eyebrow">{{ m.eyebrow }}</p>
+    <h2 class="h2">{{ m.title }}</h2>
+    <p class="lead">{{ m.lead }}</p>
+
+    <div class="mx-box">
+      <div class="mx-scroll">
+        <table class="mx" data-no-tablesaw>
+          <thead>
+            <tr>
+              <th scope="col">{{ m.head[0] if m.head else 'What you control' }}</th>
+              <th scope="col">{{ m.head[1] if m.head else 'The question it answers' }}</th>
+              {%- for col in m.columns %}
+                <th scope="col" class="c">{{ col }}</th>
+              {%- endfor %}
+              <th scope="col" class="c more">+ {{ m.more_column }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in m.rows %}
+              <tr>
+                <th scope="row" class="k">{{ row.name }}{% if row.badge %} <span class="dbb">{{ row.badge }}</span>{% endif %}</th>
+                <td class="q">{{ row.question }}</td>
+                {%- for cell in row.cells %}
+                  <td class="c">
+                    {%- if cell == '-' -%}
+                      <span class="na" role="img" aria-label="Not applicable">—</span>
+                    {%- else -%}
+                      <span class="cell {{ cell }}" role="img" aria-label="{{ cellLabels[cell] }}"></span>
+                    {%- endif -%}
+                  </td>
+                {%- endfor %}
+                <td class="c more"><span class="cell add" role="img" aria-label="Your own dimensions"></span></td>
+              </tr>
+            {%- endfor %}
+            <tr class="mx-more">
+              <th scope="row" class="k">+ {{ m.more_row.name }}</th>
+              <td class="q">{{ m.more_row.question }}</td>
+              {%- for col in m.columns %}
+                <td class="c"><span class="cell add" role="img" aria-label="Your own numbers"></span></td>
+              {%- endfor %}
+              <td class="c more"><span class="cell add" role="img" aria-label="Your own numbers"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mx-legend">
+        <span class="mx-legend__title">{{ m.legend_title }}</span>
+        <span class="mx-legend__item"><span class="cell r"></span>{{ m.legend.r }}</span>
+        <span class="mx-legend__item"><span class="cell p"></span>{{ m.legend.p }}</span>
+        <span class="mx-legend__item"><span class="cell m"></span>{{ m.legend.m }}</span>
+        <span class="mx-legend__item"><span class="na">—</span>{{ m.legend.na }}</span>
+        <span class="mx-legend__item"><span class="cell add"></span>{{ m.legend.add }}</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endmacro %}
+
+{#- Readiness scan: five questions and what you get. -#}
+{% macro scan(s) %}
+<section id="scan" class="lp-section">
+  <div class="wrap">
+    {{ eyebrow(s.eyebrow) }}
+    <h2 class="h2">{{ s.title }}</h2>
+    <p class="lead narrow">{{ s.lead }}</p>
+    <p class="scan__meta">{{ s.meta | ph | safe }}</p>
+    <div class="scan">
+      <div class="scan__grid">
+        {%- for item in s.items %}
+          <div>
+            <p class="item-title">{{ item[0] }}</p>
+            <p class="item-text">{{ item[1] }}</p>
+          </div>
+        {%- endfor %}
+      </div>
+      <div class="get">
+        <p class="get__label">You get</p>
+        <p class="get__text">{{ s.get }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{#- Success criteria on a dark band: [label, text, optional examples, optional closing item]. -#}
+{% macro measured(m) %}
+<section id="the-success-criteria" class="dark proof">
+  <div class="wrap">
+    {{ eyebrow(m.eyebrow) }}
+    <h2 class="h2">{{ m.title }}</h2>
+    <p class="lead">{{ m.lead }}</p>
+    <div class="stats">
+      {%- for stat in m.stats %}
+        <div class="stat{% if stat[2] %} stat--wide{% endif %}">
+          <p class="stat__value">{{ stat[0] }}</p>
+          <div>
+            <p class="stat__text">{{ stat[1] | ph | safe }}</p>
+            {%- if stat[2] %}
+              <ul class="stat__examples">
+                {%- for ex in stat[2] %}<li>{{ ex }}</li>{%- endfor %}
+                {%- if stat[3] %}<li class="stat__more">{{ stat[3] }}</li>{% endif %}
+              </ul>
+            {%- endif %}
+          </div>
+        </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
 {# Intro on the left, a two-column grid of serif titles + text on the right. #}
 {% macro grid(g) %}
 <section{% if g.id %} id="{{ g.id }}"{% endif %} class="lp-section">

@@ -1,108 +1,204 @@
 ---
-title: encalis for IT · One customer, product and entity list across every ERP
-description: encalis connects your systems, builds and maintains golden master data, and keeps it reconciled on your own data platform. No migration. No ERP change.
+title: encalis for IT · Master data your AI can trust
+description: encalis builds one validated customer, product and supplier list across every ERP, CRM and plant system, and its agents keep it right, continuously. Your applications, integrations and AI draw from it. No migration. No change to your ERPs.
 layout: landing
 permalink: /information-technology/index.html
 nav:
-  - {text: How it works, url: '#the-process'}
-  - {text: Architecture, url: '#architecture'}
-  - {text: No lock-in, url: '#transfer'}
+  - {text: Start, url: '#top'}
+  - {text: The problem, url: '#the-problem'}
+  - {text: The solution, url: '#the-solution'}
+  - {text: The process, url: '#the-process'}
+  - {text: The master data, url: '#the-master-data'}
+  - {text: The success criteria, url: '#the-success-criteria'}
   - {text: FAQ, url: '#faq'}
-  - {text: For Finance, url: /finance/}
-header_cta: {text: Book a technical walkthrough, url: '#call'}
+header_cta: {text: Book a walkthrough, url: '#call'}
 
 # Text in [UPPERCASE BRACKETS] is a placeholder: it renders highlighted until you replace it.
 
 hero:
   eyebrow: For CIOs and heads of data
-  title: One customer, product and entity list across every ERP.
-  title_accent: Kept right every day.
-  lead: encalis connects your systems, builds and maintains golden master data, and keeps it reconciled on your own data platform. No migration. No ERP change.
+  title: Master data your AI can trust.
+  title_accent: In every system.
+  lead: encalis builds one validated customer, product and supplier list across every ERP, CRM and plant system, and its agents keep it right, continuously. Your applications, integrations and AI all draw from it. No migration. No change to your ERPs.
   primary: {text: Book a technical walkthrough, url: '#call'}
-  secondary: {text: See the architecture, url: '#architecture'}
-  strip: [No migration, No ERP change, Runs on your data platform]
+  secondary: {text: See the solution, url: '#the-solution'}
+  strip: [Validated continuously, Runs on your data platform, No migration]
 
-free:
-  title: Free to run IT.
-  lead: Your team keeps control of systems and access. We do the integration and master-data work underneath, every day, and answer for the result.
-  items:
-    - Free from point-to-point integrations nobody owns
-    - Free from duplicate customers and products across ERPs
-    - Free from a new IT project for every acquisition
-    - Free from Finance shadow spreadsheets
-    - Free from tickets from Finance asking whose number is right
+problem:
+  eyebrow: The problem
+  title: Your AI is only as good as your master data.
+  lead: "Every ERP, CRM and acquisition brings its own customer list, its own product codes and its own idea of what a supplier is. Applications work around it, integrations break on it, and AI repeats its mistakes, confidently and at scale."
+  # Each group: [the problem, [examples of how it shows up], optional label above the examples]
+  groups:
+    - - AI that answers confidently, and wrongly
+      - - The same customer exists three times, so the assistant gives three different answers
+        - Agents quote from obsolete product codes and expired prices
+        - Pilots impress in the demo, then stall before production because nobody trusts the data underneath
+    - - Every integration is a translation project
+      - - Point-to-point mappings nobody owns, rebuilt for every new system
+        - Interfaces that fail overnight on a missing VAT ID or an unknown product code
+    - - Every new application starts with a cleanup
+      - - A new CRM, PIM or e-invoicing tool goes live on duplicated, incomplete records
+        - Every acquisition means another migration and another round of fixes
+    - - Data quality is fixed once, then drifts back
+      - - Errors found by users, in reports and on customer invoices
+        - Cleanup projects that leave clean data behind, until the next month's entries
+        - Tickets from the business asking which list is right
+
+solution:
+  eyebrow: The solution
+  title: One validated master-data layer under every system.
+  lead: Agents validate master data once. Every application, integration and AI agent draws from the same records.
+  # Step labels above the diagram: Collect over the inputs, Validate over the centre, Distribute over the outputs
+  flow_steps: ['01 · Collect', '02 · Validate', '03 · Distribute']
+  sources_title: Your systems, every entity
+  sources:
+    - [SAP, ERP Germany]
+    - [NetSuite, ERP US]
+    - [Dynamics, ERP Austria]
+    - [Salesforce, CRM]
+    - [Plant systems, MES]
+  sources_new: New acquisition
+  core_label: Golden master data
+  core_where: On your data platform
+  core_lists: [One customer list, One product list, One supplier list]
+  core_checks: [No duplicates across systems, Checked against your rules, Approved by data owners]
+  core_agents: Agents validate every day
+  outputs_title: Your applications, integrations and AI
+  outputs:
+    - [AI assistants and agents, Grounded in records that are right]
+    - [Integrations, 'One mapping per system, not per pair']
+    - [ERP and CRM, 'Corrections back to source, with approval']
+    - [New applications, 'Go live on clean data, not a migration']
+    - [CPM and BI, 'One customer, product and entity list']
+    - [E-invoicing, Master data that clears first time]
 
 method:
-  eyebrow: The encalis method
-  title: Prepare. Certify. Keep.
-  lead: 'Every entity and every master-data domain goes through the same three steps. The third one never ends: that is the point.'
+  eyebrow: The process
+  title: Collect. Validate. Distribute.
+  lead: Agents do the work. Your team steps in only to decide.
+  # Label shown above all three steps
+  band: Continuously · every day, or as often as you need
   steps:
     - num: '01'
-      title: Prepare
-      text: We connect each entity's systems, map them to your group definitions, and build golden records for customers, products, plants and suppliers.
-      see: Every source connected, golden records built.
+      title: Collect
+      # roles: [label, text] pairs; the first is the agents, the second your people
+      roles:
+        - [Agents, "Connect each entity's ERP, CRM and plant systems, match records across them, and find duplicates and gaps at the source."]
+        - [Your team, Steps in only when a new source or a proposed match needs approval.]
+      see: Every system connected. New ones join in days.
     - num: '02'
-      title: Certify
-      text: Data-quality and reconciliation rules are agreed with Finance and IT, tested, and signed off before anything goes live.
-      see: Rules on record, signed off by both teams.
-    - num: 03 · EVERY DAY
-      title: Keep
-      accent: true
-      text: We monitor every source daily, fix drift at the source, and onboard new entities in days.
-      see: Clean master data every morning.
+      title: Validate
+      roles:
+        - [Agents, 'Check every record against the rules you agreed: complete, unique and consistent across systems.']
+        - [Your team, 'Steps in only when a check fails: the data owner decides the fix.']
+      see: Golden records, traceable to every source.
+    - num: '03'
+      title: Distribute
+      roles:
+        - [Agents, 'Publish golden records on schedule, as tables and APIs, to your applications, integrations and AI.']
+        - [Your team, Builds on records it can trust. Data owners keep the rules up to date.]
+      see: 'One customer, product and supplier list in every system, right every morning.'
 
-architecture:
-  id: architecture
-  eyebrow: Architecture
+matrix:
+  id: the-master-data
+  eyebrow: The master data
+  title: Every master-data domain, ready for every system.
+  lead: Start with one domain. Every next one reuses the same matching and rules, and goes live faster.
+  head: [What you master, The question it answers]
+  columns: [ERP, CRM, Integrations, BI, AI agents, E-invoicing]
+  # Extra column and row: your own systems and domains, beyond the samples above
+  more_column: Your own
+  more_row: {name: Your own, question: 'Assets, employees, price lists: any domain you need.'}
+  # r = ready to certify, p = needs preparation, m = missing today, - = not used by that system
+  rows:
+    - {name: Customer, badge: AI first, question: Is this the same customer in every system?, cells: [r, p, p, r, m, p]}
+    - {name: Product, badge: AI first, question: Does every system use the same code and description?, cells: [r, p, p, r, m, r]}
+    - {name: Supplier, question: 'Are we paying the same supplier twice, under two names?', cells: [r, '-', p, r, m, p]}
+    - {name: Material, question: Is the same part stocked under different numbers?, cells: [r, '-', m, p, m, '-']}
+    - {name: Legal entity, question: Which company does each record belong to?, cells: [r, p, r, r, p, r]}
+    - {name: Chart of accounts, question: Does every ledger roll up the same way?, cells: [r, '-', p, r, m, '-']}
+    - {name: Plant and site, question: 'Where is it made, stored and shipped from?', cells: [r, '-', p, p, m, '-']}
+    - {name: Price and conditions, question: 'Which price is valid, for whom, and until when?', cells: [r, p, m, p, m, '-']}
+    - {name: Organisation, question: 'Who owns each customer, cost centre and approval?', cells: [p, p, m, p, m, '-']}
+  legend_title: Sample readiness map (illustrative)
+  legend:
+    r: Ready to certify
+    p: Needs preparation
+    m: Missing today
+    na: Not used by that system
+    add: Yours to add
+  # The readiness scan has its own section, right after the matrix
+  scan:
+    eyebrow: Where we start
+    title: The readiness scan.
+    lead: 'Before anything goes live, encalis checks every cell of your matrix against five questions.'
+    meta: '[N] days · run by encalis agents on your data · [YOUR PRICE]'
+    items:
+      - [Sources, 'Which systems create and change each domain, and which one should be the source of truth?']
+      - [Definitions, 'Does it mean the same thing everywhere? For example, is a customer the legal entity, the ship-to or the account?']
+      - [Quality, 'Is it complete, unique and valid? Duplicates, missing VAT IDs, obsolete codes.']
+      - [Consumers, 'Which applications, interfaces and AI use cases depend on it, and what breaks when it is wrong?']
+      - [Ownership, 'Who answers for each domain, and who approves changes?']
+    get: 'Your readiness map, every cell scored, and a rollout plan: which domains go live first, for which systems and AI use cases, by when, and at what subscription price. Yours to keep, whether or not you subscribe.'
+
+measured:
+  eyebrow: The success criteria
+  title: How you'll know it works.
+  lead: Don't take our word for it. encalis measures itself every day on your data, and reports against the baseline you agree up front.
+  # What is measured: [label, how you can check it, optional examples, optional closing 'and more' item]. An item with examples runs full width.
+  stats:
+    - [Records match, 'Every system uses the same customer, product and supplier, with no duplicates across ERPs.']
+    - [On time, 'Golden records reach every application and interface by your agreed hour. Every miss is logged.']
+    - ['New systems, fast', 'A new ERP, CRM or plant system is connected within [N] days.']
+    - ['New entities, fast', "An acquired company's master data is matched and live within [N] days."]
+    - - 'AI in production, not in pilots'
+      - 'AI assistants and agents answer from validated records, not from whichever copy they find first, for example:'
+      - - Customer questions answered across every ERP
+        - Quotes priced from current products and conditions
+        - Supplier risk checked on one supplier list
+        - Spend analysed across entities, without duplicates
+        - Invoices matched to the right customer and product
+      - '…and any use case, on the same validated records'
+
+cio:
+  eyebrow: For your architects
   title: Built to pass your architecture review.
-  lead: Nothing to migrate, nothing to replace. Your data never leaves your platform.
-  items:
-    - [Runs on your data platform, 'Snowflake, Databricks, BigQuery or Fabric.']
-    - [Works alongside your systems, 'SAP, NetSuite, Dynamics, Salesforce and others. No ERP change.']
-    - [Read-only by default, 'Corrections go back to source only with your approval.']
-    - [Full audit trail, 'Every change to a record, mapping or rule is dated, with who approved it.']
-    - [Isolated per customer, 'A separate environment per customer, in our cloud or yours.']
-    - [Role-based access, 'People see only what their role allows. [ADD CERTIFICATIONS]']
-
-transfer:
-  title: No lock-in. Build. Operate. Transfer.
-  lead: Everything runs on your platform from day one, so taking it in-house is a handover, not a migration.
-  cards:
-    - label: Build
-      title: On your platform
-      text: We connect your sources and build the models, golden records and rules on your data platform.
-    - label: Operate
-      title: Kept right every day
-      text: We run the daily monitoring, fix drift at the source and onboard new entities, against service levels you agree.
-    - label: Transfer
-      title: Yours to run
-      text: After [N] months you can take the operation in-house, with our runbooks and training.
-
-proof:
-  eyebrow: Case study
-  text: '[Client]: integration and MDM across [N] entities in [N] weeks.'
-  note: '[Industry, revenue, systems involved]'
-
-finance:
-  title: Why Finance will thank you.
-  lead: "The same master data powers your CFO's daily book and bill and board pack. One customer list, one product list, one entity list: the numbers stop disagreeing, and the tickets stop coming."
+  lead: Nothing to migrate, nothing to replace. Your data never leaves your platform. And the same master data powers your CFO's numbers.
   link: {text: Show your CFO, url: /finance/}
+  items:
+    - [Works alongside your systems, 'SAP, NetSuite, Dynamics, Salesforce and the MDM or integration tools you already run.']
+    - [Runs on your data platform, 'Snowflake, Databricks, BigQuery or Fabric.']
+    - [Read-only by default, 'Corrections go back to source only with your approval, with a full audit trail.']
+    - [Every change on record, 'Each change to a record, match, rule or owner is dated. See what changed, when and who approved it.']
+    - [Isolated and role-based, 'A separate environment per customer, in our cloud or yours. People see only what their role allows. [ADD CERTIFICATIONS]']
+    - [Ready for your AI stack, 'Golden records served as tables and APIs your assistants, agents and retrieval pipelines can use, with lineage to every source.']
 
 faq:
+  eyebrow: FAQ
   title: Questions IT asks
   items:
-    - q: Do we need to replace our MDM or ETL tool?
-      a: No. We work alongside the tools you already run and build on your data platform. Nothing is ripped out.
+    - q: Do we need to replace our MDM or integration tools?
+      a: No. encalis works alongside the tools you already run and builds on your data platform. Nothing is ripped out, and nothing changes in your ERPs or CRMs.
+    - q: Is this another IT project?
+      a: 'Not a long one. Your team connects encalis to your systems, or deploys it on your own infrastructure, and reviews access and controls: typically [N] days of IT time, not a project team. After that, the agents do the daily work.'
+    - q: What do the agents actually do?
+      a: They connect your sources, match records across systems, propose golden records and run your data-quality rules continuously, not once a quarter. When something drifts, they flag it to its owner with the cause. Your data owners approve matches, rules and corrections.
+    - q: Can we trust master data matched by AI?
+      a: 'The agents never merge a record on their own judgement. Every match follows a rule you agreed or is approved by the data owner, every golden record traces to its sources, and every change is logged and reversible.'
+    - q: How does this help our AI use cases?
+      a: Assistants, agents and retrieval pipelines read from one validated customer, product and supplier list, with lineage to every source. They stop guessing which copy is right, so use cases can move from pilot to production.
     - q: How do you access our systems?
       a: Read-only by default, through connections your team grants and can revoke. Corrections go back to source only with your approval, with a full audit trail.
-    - q: Who owns the data models?
-      a: You do. Models, mappings and rules live on your platform and are documented as we build them.
-    - q: What happens at handover?
-      a: After [N] months you can take the operation in-house. Everything already runs on your platform, so your team takes over with our runbooks and training.
+    - q: Will we be locked into encalis?
+      a: 'No. encalis produces standard code on your own data platform. Models, matching rules, mappings and history stay with you, documented, and keep running without encalis. We want you to stay for the continuous validation, not because of a licence.'
+    - q: How fast is the first domain live?
+      a: Within [N] days for the first domain. Each further domain reuses the same connections and rules, so it goes live faster.
 
 call:
-  title: Book a technical walkthrough.
-  lead: Tell us about your systems. We will walk your team through how encalis would connect them, build your golden records and keep them reconciled.
+  eyebrow: Contact
+  title: Your master data, ready for AI.
+  lead: Tell us about your systems. In 30 minutes we will show how encalis connects them, builds one validated customer, product and supplier list, and keeps it right for your applications, integrations and AI.
   # Where the form posts to (your form service or CRM endpoint). Empty: the button does nothing yet.
   action: ''
   fields:
@@ -111,6 +207,10 @@ call:
     - {label: Company, name: company, type: text, autocomplete: organization}
     - {label: Number of ERPs, name: erps, type: text, autocomplete: 'off'}
   button: Book my walkthrough
+  # Reference quote shown under the intro, next to the form
+  quote: '[Reference quote from your customer, used with their permission.]'
+  quote_name: '[Name, role]'
+  quote_org: '[Family-owned industrial group, EUR 2bn+ revenue]'
 
 landingFooter:
   text: encalis by Harnesi · Built by a former corporate finance professional and a team that has spent 15 years making the numbers of €2B industrial groups reconcile. [YOUR EMAIL] · [LINKEDIN]
@@ -118,45 +218,32 @@ landingFooter:
 ---
 {%- import "landing/macros.njk" as lp -%}
 
+<!-- Hero -->
 {{ lp.hero(hero, heroCards.it) }}
 
-{{ lp.freeFrom(free) }}
+<!-- The problem -->
+{{ lp.problem(problem) }}
 
+<!-- Solution -->
+{{ lp.solution(solution) }}
+
+<!-- Method -->
 {{ lp.method(method) }}
 
-{{ lp.grid(architecture) }}
+<!-- Matrix -->
+{{ lp.matrix(matrix) }}
 
-<!-- No lock-in -->
-<section id="transfer" class="lp-section terms">
-  <div class="wrap">
-    <h2 class="h2">{{ transfer.title }}</h2>
-    <p class="lead narrow">{{ transfer.lead }}</p>
-    {{ lp.cards(transfer.cards) }}
-  </div>
-</section>
+<!-- Readiness scan -->
+{{ lp.scan(matrix.scan) }}
 
-<!-- Proof -->
-<section class="dark">
-  <div class="wrap">
-    {{ lp.eyebrow(proof.eyebrow) }}
-    <p class="case">{{ proof.text | ph | safe }}</p>
-    <p class="case-note">{{ proof.note }}</p>
-  </div>
-</section>
+<!-- The success criteria -->
+{{ lp.measured(measured) }}
 
-<!-- Why Finance will thank you -->
-<section class="lp-section">
-  <div class="wrap split">
-    <div class="reports__intro">
-      <h2 class="h2">{{ finance.title }}</h2>
-    </div>
-    <div class="finance__body">
-      <p class="lead">{{ finance.lead }}</p>
-      <p class="more"><a href="{{ finance.link.url }}">{{ finance.link.text }} <span class="arrow">→</span></a></p>
-    </div>
-  </div>
-</section>
+<!-- For your architects -->
+{{ lp.grid(cio) }}
 
+<!-- FAQ -->
 {{ lp.faq(faq) }}
 
+<!-- Call -->
 {{ lp.call(call) }}
