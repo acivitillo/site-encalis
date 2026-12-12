@@ -137,6 +137,16 @@ export default async function (eleventyConfig) {
   // --------------------- Build Settings
   eleventyConfig.setDataDeepMerge(true);
 
+  // --------------------- Path prefix for inlined CSS
+  // The HTML base plugin prefixes href/src, but not url(/…) inside inlined <style> (fonts, images).
+  const pathPrefix = process.env.PATH_PREFIX || '/';
+  if (pathPrefix !== '/') {
+    eleventyConfig.addTransform('prefix-css-urls', function (content) {
+      if (!(this.page.outputPath || '').endsWith('.html')) return content;
+      return content.replace(/url\((['"]?)\/(?!\/)/g, `url($1${pathPrefix}`);
+    });
+  }
+
   // --------------------- Deployment Settings
   eleventyConfig.setBrowserSyncConfig({
     files: './public/static/**/*.css'
@@ -145,10 +155,13 @@ export default async function (eleventyConfig) {
   // --------------------- general config
 
   // const isProduction = process.env.ELEVENTY_ENV === 'production';
-  // pathPrefix: isProduction ? '/11ty-test/' : '/'
 
   return {
     markdownTemplateEngine: 'njk',
+
+    // GitHub Pages serves the site under /site-encalis/; the deploy workflow sets PATH_PREFIX.
+    // Locally and on a custom domain it stays '/'.
+    pathPrefix: process.env.PATH_PREFIX || '/',
 
     dir: {
       output: '_site',

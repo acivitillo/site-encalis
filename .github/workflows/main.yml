@@ -1,39 +1,62 @@
-name: Build & Deploy
+name: Build & Deploy to GitHub Pages
 
+# Builds the Eleventy site and publishes it with GitHub Pages.
+# Repo setting needed once: Settings → Pages → Source: "GitHub Actions".
 on:
-  pull_request:
+  push:
     branches:
       - main
-    types:
-      - closed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: ['24']
-
     steps:
       - uses: actions/checkout@v6
 
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: '24'
           cache: 'npm'
 
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Install packages
-        run: npm install
+        run: npm ci
 
-      - name: Run npm build
+      - name: Build
         run: npm run build
+        env:
+          # Site URL and sub-path from the Pages setup, e.g. https://acivitillo.github.io and /site-encalis/.
+          # With a custom domain the sub-path is empty and the site builds for the root.
+          URL: ${{ steps.pages.outputs.origin }}
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
 
-      - name: Deploy to gh-pages
-        uses: JamesIves/github-pages-deploy-action@d92aa235d04922e8f08b40ce78cc5442fcfbfa2f # v4.8.0
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
         with:
-          branch: gh-pages
-          folder: ./_site
-          single-commit: true
-          clean: true
+          path: ./_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
