@@ -1,0 +1,305 @@
+{#- Shared sections of the encalis landing pages (/, /finance/, /information-technology/).
+    Each macro takes the matching block of a page's front matter.
+    Text in [UPPERCASE BRACKETS] is highlighted as a placeholder by the `ph` filter. -#}
+
+{% macro eyebrow(text) %}{% if text %}<p class="eyebrow">{{ text }}</p>{% endif %}{% endmacro %}
+
+{% macro btn(link, ghost = false, arrow = true) -%}
+  <a href="{{ link.url }}" class="btn{% if ghost %} ghost{% endif %}">{{ link.text }}{% if arrow and not ghost %} <span class="arrow">→</span>{% endif %}</a>
+{%- endmacro %}
+
+{# Hero: copy on the left, an illustrative "this morning" card on the right, a strip of checks below. #}
+{% macro hero(h, heroCard) %}
+<section id="top" class="hero hero--fit">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      {{ eyebrow(h.eyebrow) }}
+      <h1>{{ h.title }} <em>{{ h.title_accent }}</em></h1>
+      <p class="hero__lead">{{ h.lead | ph | safe }}</p>
+      <div class="hero__actions">
+        {{ btn(h.primary) }}
+        {% if h.secondary %}{{ btn(h.secondary, true) }}{% endif %}
+      </div>
+    </div>
+    {% if heroCard %}{{ card(heroCard) }}{% endif %}
+  </div>
+  {% if h.strip %}
+    <div class="strip">
+      {%- for item in h.strip %}
+        <div>{% include "landing/check.njk" %}{{ item }}</div>
+      {%- endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{# The illustrative report card. Data: src/_data/heroCards.yaml.
+   Optional blocks: bars (chart), meters (score per interface), quarantine (records held back). #}
+{% macro card(c, flat = false) %}
+<div class="card{% if flat %} card--flat{% endif %}">
+  <div class="card__bar"><b>{{ c.label or 'This morning' }}</b><span>Illustrative</span></div>
+  <div class="card__body">
+    <div class="card__head">
+      <div>
+        <p class="card__title">{{ c.title }}</p>
+        <p class="card__sub">{{ c.sub }}</p>
+      </div>
+      <div class="card__status">{{ c.published }}<br /><span>{{ c.status }}</span></div>
+    </div>
+    {% if c.bars %}
+      <div class="chart" role="img" aria-label="{{ c.chart_label }}">
+        <div class="chart__grid" style="bottom: 33%"></div>
+        <div class="chart__grid" style="bottom: 66%"></div>
+        {%- for h in c.bars %}
+          <div class="chart__bar" style="height: {{ h }}%"><i></i></div>
+        {%- endfor %}
+      </div>
+      <div class="chart__legend">
+        <span><span class="k-bar"></span>{{ c.legend[0] }}</span>
+        <span><span class="k-line"></span>{{ c.legend[1] }}</span>
+      </div>
+    {% endif %}
+    {% if c.meters %}
+      <div class="meters">
+        <p class="meters__title">{{ c.meters_title }}</p>
+        {%- for m in c.meters %}
+          <div class="meter{% if m.warn %} meter--warn{% endif %}">
+            <span>{{ m.name }}</span>
+            <span class="meter__bar"><i style="width: {{ m.width }}%"></i></span>
+            <span class="meter__val">{{ m.score }}</span>
+          </div>
+        {%- endfor %}
+      </div>
+    {% endif %}
+    <div class="card__rows">
+      {%- for row in c.rows %}
+        <div><span>{{ row[0] }}</span><span>{{ row[1] | ph | safe }}</span></div>
+      {%- endfor %}
+    </div>
+    {% if c.quarantine %}
+      <div class="card__gap">
+        <b>{{ c.quarantine_title }}</b>
+        {%- for q in c.quarantine %}
+          <div class="quarantine"><span>{{ q.what }}: {{ q.reason }}</span><small>Owner: {{ q.owner }}</small></div>
+        {%- endfor %}
+      </div>
+    {% elif c.gap_title %}
+      <div class="card__gap">
+        <b>{{ c.gap_title }}</b>{{ c.gap_text }}<br /><small>{{ c.gap_owner }}</small>
+      </div>
+    {% endif %}
+    <p class="card__foot">{% include "landing/check.njk" %}{{ c.check | ph | safe }}</p>
+  </div>
+</div>
+{% endmacro %}
+
+{# "Free to run …" intro plus a two-column list with square bullets. #}
+{#- Solution diagram: sources → validated data → reports, joined by bus lines. -#}
+{% macro solution(s) %}
+<section id="the-solution" class="lp-section solution">
+  <div class="wrap">
+    {{ eyebrow(s.eyebrow) }}
+    <h2 class="h2">{{ s.title }}</h2>
+    <p class="lead">{{ s.lead }}</p>
+    {%- set nSources = s.sources.length + (1 if s.sources_new else 0) %}
+    <div class="flow" role="img" aria-label="{{ s.sources_title }} feed {{ s.core_label | lower }} on your data platform, which feeds {{ s.outputs_title | lower }}.">
+      {%- if s.flow_steps %}
+        <p class="flow__step flow__step--in">{{ s.flow_steps[0] }}</p>
+        <p class="flow__step flow__step--core">{{ s.flow_steps[1] }}</p>
+        <p class="flow__step flow__step--out">{{ s.flow_steps[2] }}</p>
+      {%- endif %}
+      <div class="flow__col flow__col--sources">
+        <p class="flow__title">{{ s.sources_title }}</p>
+        <div class="flow__items">
+          {%- for src in s.sources %}
+            <div class="flow__chip"><b>{{ src[0] }}</b><span>{{ src[1] }}</span></div>
+          {%- endfor %}
+          {%- if s.sources_new %}<div class="flow__chip flow__chip--new"><b>+</b><span>{{ s.sources_new }}</span></div>{% endif %}
+        </div>
+      </div>
+      <div class="flow__link flow__link--in" style="--n: {{ nSources }}" aria-hidden="true"></div>
+      <div class="flow__core">
+        <p class="flow__core-where">{{ s.core_where }}</p>
+        <p class="flow__core-label">{{ s.core_label }}</p>
+        <ul class="flow__core-lists">
+          {%- for l in s.core_lists %}<li>{{ l }}</li>{%- endfor %}
+        </ul>
+        <ul class="flow__core-checks">
+          {%- for c in s.core_checks %}<li>{{ c }}</li>{%- endfor %}
+        </ul>
+        <p class="flow__core-agents"><span aria-hidden="true">↻</span> {{ s.core_agents }}</p>
+      </div>
+      <div class="flow__link flow__link--out" style="--n: {{ s.outputs.length }}" aria-hidden="true"></div>
+      <div class="flow__col flow__col--outputs">
+        <p class="flow__title">{{ s.outputs_title }}</p>
+        <div class="flow__items">
+          {%- for out in s.outputs %}
+            <div class="flow__chip flow__chip--out"><b>{{ out[0] }}</b><span>{{ out[1] }}</span></div>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{#- The big problem, then the ways it shows up: groups of [problem, [examples]] -#}
+{% macro problem(p) %}
+<section id="the-problem" class="free-sec problem-sec">
+  <div class="free-sec__intro">
+    {{ eyebrow(p.eyebrow) }}
+    <h2 class="h2">{{ p.title }}</h2>
+    <p class="lead narrow">{{ p.lead }}</p>
+  </div>
+  <div class="pains">
+    {%- for group in p.groups %}
+      <div class="pain">
+        <h3 class="pain__title">{{ group[0] }}</h3>
+        {%- if group[2] %}<p class="pain__note">{{ group[2] }}</p>{% endif %}
+        <ul class="pain__list">
+          {%- for ex in group[1] %}
+            <li>{{ ex }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    {%- endfor %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro freeFrom(f) %}
+<section class="free-sec">
+  <div class="free-sec__intro">
+    <h2 class="h2">{{ f.title }}</h2>
+    <p class="lead narrow">{{ f.lead }}</p>
+  </div>
+  <div class="free">
+    {%- for item in f.items %}
+      <p>{{ item }}</p>
+    {%- endfor %}
+  </div>
+</section>
+{% endmacro %}
+
+{# Prepare. Certify. Keep. — three columns with a "You see" footer each. #}
+{% macro method(m) %}
+<section id="the-process" class="lp-section">
+  <div class="wrap">
+    {{ eyebrow(m.eyebrow) }}
+    <h2 class="h2">{{ m.title }}</h2>
+    {% if m.lead %}<p class="lead">{{ m.lead }}</p>{% endif %}
+    {% if m.band %}<p class="steps-band"><span aria-hidden="true">↻</span> {{ m.band }}</p>{% endif %}
+    <div class="steps{% if m.steps[0].roles %} steps--roles{% endif %}">
+      {%- for step in m.steps %}
+        <div class="step{% if step.accent %} step--accent{% endif %}">
+          <span class="step__num">{{ step.num }}</span>
+          <h3>{{ step.title }}</h3>
+          {%- if step.text %}<p class="step__text">{{ step.text }}</p>{% endif %}
+          {%- for role in step.roles %}
+            <div class="step__role{% if loop.index > 1 %} step__role--people{% endif %}">
+              <p class="step__role-label">{{ role[0] }}</p>
+              <p class="step__role-text">{{ role[1] }}</p>
+            </div>
+          {%- endfor %}
+          {% if step.see %}<div class="step__see"><p><b>{{ step.see_label or 'You see' }}</b>{{ step.see }}</p></div>{% endif %}
+        </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{# Intro on the left, a two-column grid of serif titles + text on the right. #}
+{% macro grid(g) %}
+<section{% if g.id %} id="{{ g.id }}"{% endif %} class="lp-section">
+  <div class="wrap split">
+    <div class="cio__intro">
+      {{ eyebrow(g.eyebrow) }}
+      <h2 class="h2">{{ g.title }}</h2>
+      <p class="lead">{{ g.lead }}</p>
+      {% if g.link %}<p class="more"><a href="{{ g.link.url }}">{{ g.link.text }} <span class="arrow">→</span></a></p>{% endif %}
+    </div>
+    <div class="col2">
+      {%- for item in g.items %}
+        <div>
+          <p class="item-title">{{ item[0] }}</p>
+          <p class="item-text">{{ item[1] | ph | safe }}</p>
+        </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{# Three bordered cards; the first is highlighted with a blue top edge. #}
+{% macro cards(list) %}
+<div class="terms__cards">
+  {%- for c in list %}
+    <div class="term">
+      <span class="term__label">{{ c.label }}</span>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.text | ph | safe }}</p>
+    </div>
+  {%- endfor %}
+</div>
+{% endmacro %}
+
+{% macro faq(f) %}
+<section id="faq" class="lp-section">
+  <div class="wrap split faq">
+    <div>
+      {{ eyebrow(f.eyebrow) }}
+      <h2 class="h2">{{ f.title }}</h2>
+    </div>
+    <div class="faq__list">
+      {%- for item in f.items %}
+        {%- set qid = 'faq-' + (item.q | slugify | replace('“', '') | replace('”', '')) %}
+        <details id="{{ qid }}"{% if loop.first %} open{% endif %}>
+          <summary>{{ item.q }}</summary>
+          <p>{{ item.a | ph | safe }}</p>
+          <a class="faq__link" href="#{{ qid }}">Link to this answer</a>
+        </details>
+      {%- endfor %}
+    </div>
+  </div>
+  {#- Opening a link to one answer (/finance/#faq-…) opens that answer -#}
+  <script>
+    (function () {
+      function openFromHash() {
+        var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (el && el.tagName === 'DETAILS') {
+          document.querySelectorAll('#faq details').forEach(function (d) { d.open = d === el; });
+          el.scrollIntoView();
+        }
+      }
+      openFromHash();
+      window.addEventListener('hashchange', openFromHash);
+    })();
+  </script>
+</section>
+{% endmacro %}
+
+{# Closing call-to-action with the booking form. `action` empty = the button does nothing yet. #}
+{% macro call(c) %}
+<section id="call" class="lp-section call">
+  <div class="wrap split">
+    <div class="call__intro">
+      {{ eyebrow(c.eyebrow) }}
+      <h2>{{ c.title }}</h2>
+      <p class="lead narrow">{{ c.lead }}</p>
+      {%- if c.quote %}
+        <figure class="call__quote">
+          <blockquote>“{{ c.quote | ph | safe }}”</blockquote>
+          <figcaption><b>{{ c.quote_name | ph | safe }}</b>{{ c.quote_org | ph | safe }}</figcaption>
+        </figure>
+      {%- endif %}
+    </div>
+    <form{% if c.action %} action="{{ c.action }}" method="post"{% endif %}>
+      {%- for field in c.fields %}
+        <label>{{ field.label }}<input type="{{ field.type }}" name="{{ field.name }}" autocomplete="{{ field.autocomplete }}" /></label>
+      {%- endfor %}
+      <button type="{{ 'submit' if c.action else 'button' }}" class="btn">{{ c.button }} <span class="arrow">→</span></button>
+    </form>
+  </div>
+</section>
+{% endmacro %}

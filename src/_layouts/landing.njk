@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ meta.lang }}"{% if brand.palette and brand.palette != "classic" %} data-palette="{{ brand.palette }}"{% endif %}{% if brand.style and brand.style != "classic" %} data-style="{{ brand.style }}"{% endif %}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title or meta.siteName }}</title>
+
+    {% include "head/schema.njk" %}
+
+    {#- The landing page is a faithful port of the encalis design and carries its own CSS only,
+        so the starter's global styles cannot change its look. Source: src/assets/css/local/landing.css -#}
+    <style>{% include "css/landing.css" %}</style>
+
+    {% include "head/preloads.njk" %}
+    <link rel="preload" href="/assets/fonts/geist-mono/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    {% if meta.plausible_domain %}
+      <script defer data-domain="{{ meta.plausible_domain }}" src="https://plausible.io/js/script.js"></script>
+    {% endif %}
+
+    {% include "head/meta-info.njk" %}
+    <meta name="color-scheme" content="light" />
+  </head>
+
+  <body class="landing {{ bodyClass }}">
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% if not hide_header %}{% include "landing/header.njk" %}{% endif %}
+    <main id="main" data-pagefind-body>
+      {{ content | safe }}
+    </main>
+    {% if not hide_footer %}{% include "landing/footer.njk" %}{% endif %}
+  </body>
+</html>

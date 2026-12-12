@@ -1,0 +1,5 @@
+# Landing palette. "classic" = original navy/blue on warm paper; "teal" = Stormy Teal → Deep Purple swatch; "violet" = same swatch with purple as lead colour. "slate" = #003536 / #14323C / #52776A / #7FA6B4 / #37314F. "indigo" = #14323C / #1C4A67 / #385E96 / #636FC4 / #987DEC. "sea" = #14323C → #375F64 → #608F8B → #91C2B0 → #C9F6D5. "plum" = #BF93E3 / #AA72B5 / #92548A / #783860 / #5C1E3A.
+# style: "saas" adds rounded cards, glows, pill labels (AI/SaaS look); "classic" = square editorial original.
+# Colors live in src/assets/css/local/landing.css (:root and :root[data-palette=...]).
+palette: plum
+style: saas

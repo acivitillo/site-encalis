@@ -55,7 +55,7 @@
       <a
         class="button no-indicator"
         href="{{ meta.book_call_link }}"
-        target="blank"
+        {% if meta.book_call_link.startsWith("http") %}target="_blank" rel="noopener"{% endif %}
         data-button-variant="teal"
       >
         <span>{{ meta.book_call }}</span>

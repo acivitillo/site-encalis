@@ -1,16 +1,32 @@
+/* encalis wordmark: Source Serif 4, dotless ı with a square accent dot */
 .logo {
   --gutter: var(--space-xs);
   padding: var(--space-xs) 0;
-  font-size: var(--size-step-logo);
   text-decoration: none;
-  font-weight: var(--font-medium);
   position: relative;
-}
-.logo svg {
-  color: var(--color-teal-500);
-  block-size: calc(var(--size-step-0) * 1.4);
 }
 
 .logo__text {
+  font-family: var(--font-display);
+  font-weight: var(--font-medium);
+  font-size: calc(var(--size-step-logo) * 1.35);
+  letter-spacing: -0.012em;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--color-text);
+}
+
+.logo__i {
+  position: relative;
+  display: inline-block;
+}
+
+.logo__i i {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: -0.12em;
+  inline-size: 0.115em;
+  block-size: 0.115em;
+  background: var(--color-teal);
+  transform: translateX(-50%);
 }

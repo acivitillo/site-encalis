@@ -13,12 +13,12 @@ export async function tableSawWrapper({dir}) {
       .map(async file => {
         let content = await fs.readFile(file, 'utf8');
 
-        content = content
-          .replace(/(<table(?=[\s>]))/g, `<table-saw breakpoint="${breakpoint}">$1`)
-          .replace(
-            /(<\/table>)/g,
-            `$1</table-saw>\n<is-land on:idle on:media="${breakpoint}" import="/assets/components/table-saw.js"></is-land>`
-          );
+        // Tables marked data-no-tablesaw (e.g. the landing page matrix) keep their own horizontal scroll.
+        content = content.replace(/<table(?=[\s>])[^>]*>[\s\S]*?<\/table>/g, table =>
+          table.slice(0, table.indexOf('>')).includes('data-no-tablesaw')
+            ? table
+            : `<table-saw breakpoint="${breakpoint}">${table}</table-saw>\n<is-land on:idle on:media="${breakpoint}" import="/assets/components/table-saw.js"></is-land>`
+        );
 
         await fs.writeFile(file, content, 'utf8');
       })

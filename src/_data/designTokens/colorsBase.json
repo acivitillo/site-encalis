@@ -4,41 +4,41 @@
   "shades_neutral": [
     {
       "name": "Gray",
-      "value": "#939498"
+      "value": "#8f8a82"
     }
   ],
   "shades_vibrant": [
     {
       "name": "Purple",
-      "value": "#9484E3"
+      "value": "#b7832f"
     },
     {
       "name": "Teal",
-      "value": "#0E909D"
+      "value": "#2f5f94"
     },
     {
       "name": "Navy",
-      "value": "#1F1254"
+      "value": "#111827"
     }
   ],
   "light_dark": [
     {
       "name": "Purple",
-      "value": "#9484E3"
+      "value": "#b7832f"
     },
     {
       "name": "Teal",
-      "value": "#0E909D"
+      "value": "#2f5f94"
     },
     {
       "name": "Navy",
-      "value": "#1F1254"
+      "value": "#111827"
     }
   ],
   "standalone": [
     {
       "name": "Navy Dark",
-      "value": "#090632"
+      "value": "#0b1020"
     }
   ]
 }

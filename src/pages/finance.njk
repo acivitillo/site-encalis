@@ -1,0 +1,352 @@
+---
+title: encalis · Your numbers and reports, ready every morning
+description: encalis brings every new legal entity into your CPM and daily book and bill in days. Its agents then monitor and validate every figure against the ledger, continuously. No IT project. No change to your ERPs, CRMs or other applications.
+layout: landing
+permalink: /finance/index.html
+nav:
+  - {text: Start, url: '#top'}
+  - {text: The problem, url: '#the-problem'}
+  - {text: The solution, url: '#the-solution'}
+  - {text: The process, url: '#the-process'}
+  - {text: The certified numbers, url: '#the-certified-numbers'}
+  - {text: The success criteria, url: '#the-success-criteria'}
+  - {text: FAQ, url: '#faq'}
+header_cta: {text: Book a demo, url: '#call'}
+
+# Text in [UPPERCASE BRACKETS] is a placeholder: it renders highlighted until you replace it.
+
+hero:
+  eyebrow: For CFOs of multi-entity groups
+  title: Your numbers and reports, ready.
+  title_accent: Every morning.
+  lead: encalis brings every new legal entity into your CPM and daily book and bill in days. Its agents then monitor and validate every figure against the ledger, continuously. No IT project. No change to your ERPs, CRMs or other applications.
+  primary: {text: Book a 30-minute demo, url: '#call'}
+  secondary: {text: See the solution, url: '#the-solution'}
+  strip: [Validated continuously, Runs on your data platform, Signed off by Finance]
+
+problem:
+  eyebrow: The problem
+  title: The group grows. The numbers stop agreeing.
+  lead: "Every acquisition brings its own ERP, its own customer list and its own idea of what a booking is. Finance ends up spending its days preparing and defending data, instead of using it."
+  # Each group: [the problem, [examples of how it shows up], optional label above the examples]
+  groups:
+    - - Every new entity is a project
+      - - Months before it shows up in your CPM and book and bill
+        - IT tickets and ERP change requests just to get the data out
+        - Consultants billed by the day to map it
+    - - Nobody agrees on the number
+      - - Sales, plants and Finance each bring their own figure to the meeting
+        - Spreadsheets nobody can trace back to the ledger
+    - - Problems surface too late
+      - - Gaps found at month-end, when it is too late to act
+        - Figures corrected in the board pack the night before it goes out
+    - - Lacking data for ad-hoc analysis
+      - - €500k of faulty product shipped before anyone noticed
+        - €1m lost selling below cost
+        - €10m of stock built with no link to the forecast
+      - 'Examples we have seen:'
+
+solution:
+  eyebrow: The solution
+  title: One validated layer between systems and reports.
+  lead: Agents validate the data once. Every report draws from the same numbers.
+  # Step labels above the diagram: Collect over the inputs, Validate over the centre, Distribute over the outputs
+  flow_steps: ['01 · Collect', '02 · Validate', '03 · Distribute']
+  sources_title: Your systems, every entity
+  sources:
+    - [SAP, Germany]
+    - [NetSuite, US]
+    - [Dynamics, Austria]
+    - [Salesforce, CRM]
+    - [Concur, Expenses]
+  sources_new: New acquisition
+  core_label: Validated data
+  core_where: On your data platform
+  core_lists: [One entity list, One customer list, One product list]
+  core_checks: [Reconciled to the ledger, Checked against your rules, Signed off by Finance]
+  core_agents: Agents validate every day
+  outputs_title: Your reports and tools
+  outputs:
+    - [Daily book and bill, 'Bookings, billings, book-to-bill by 08:00']
+    - [CPM and consolidation, 'Close-ready, intercompany matched']
+    - [Monthly flash and board pack, Tied to certified totals]
+    - [Working capital, 'AR aging, DSO, AP, inventory']
+    - [BI and ad-hoc analysis, 'Any number, any slice']
+    - [E-invoicing, Master data that clears first time]
+
+method:
+  eyebrow: The process
+  title: Collect. Validate. Distribute.
+  lead: Agents do the work. Your team steps in only to decide.
+  # Label shown above all three steps
+  band: Continuously · every day, or as often as you need
+  steps:
+    - num: '01'
+      title: Collect
+      # roles: [label, text] pairs; the first is the agents, the second your people
+      roles:
+        - [Agents, "Connect each entity's systems, map them to your group chart and definitions, and find errors at the source."]
+        - [Your team, Steps in only when a new mapping or a correction needs approval.]
+      see: Every entity collected. New ones join in days.
+    - num: '02'
+      title: Validate
+      roles:
+        - [Agents, Reconcile every number to the ledger and check it against the rules you agreed.]
+        - [Your team, 'Steps in only when a check fails: the owner of the number decides the fix.']
+      see: Validated numbers, traceable line by line.
+    - num: '03'
+      title: Distribute
+      roles:
+        - [Agents, 'Send your book and bill, CPM loads and analysis data on schedule, into the tools you already use.']
+        - [Your team, Works from numbers it can trust. Finance re-certifies every period.]
+      see: 'One set of numbers in your CPM, BI and board pack, right every morning.'
+
+matrix:
+  eyebrow: The certified numbers
+  title: Every number you run the group on, certified.
+  lead: Start with one row. Every next one reuses the same lists and goes live faster.
+  columns: [Entity, Customer, Product, Region, Plant, Supplier]
+  # Extra column and row: the group's own dimensions and numbers, beyond the samples above
+  more_column: Your own
+  more_row: {name: Your own, question: 'Warranty claims, headcount, energy cost: any number you need.'}
+  # r = ready to certify, p = needs preparation, m = missing today, - = not a way you slice it
+  rows:
+    - {name: Bookings, badge: Daily book & bill, question: Are we booking enough to hit plan?, cells: [r, p, r, r, p, '-']}
+    - {name: Backlog, question: Will our plants have enough work next month?, cells: [r, p, p, r, m, '-']}
+    - {name: Billings, badge: Daily book & bill, question: Will we close the month on plan?, cells: [r, r, r, r, p, '-']}
+    - {name: Margin, question: Are orders priced at the margin we planned?, cells: [r, p, m, p, m, '-']}
+    - {name: Receivables, question: 'Who owes us money, and how late is it?', cells: [r, p, '-', p, '-', '-']}
+    - {name: Inventory, question: Where is cash stuck in stock?, cells: [r, '-', p, r, m, '-']}
+    - {name: Purchases, question: Are we buying within budget and at the right price?, cells: [r, '-', m, p, r, m]}
+    - {name: Payables, question: 'What do we owe, and when does it leave the bank?', cells: [r, '-', '-', r, '-', p]}
+    - {name: Opex, question: 'Which costs are over budget, and why?', cells: [r, '-', '-', r, p, p]}
+    - {name: Capex, question: Are investments on budget and on schedule?, cells: [r, '-', '-', p, m, m]}
+  legend_title: Sample readiness map (illustrative)
+  legend:
+    r: Ready to certify
+    p: Needs preparation
+    m: Missing today
+    na: Not a way you slice it
+    add: Yours to add
+  # The readiness scan has its own section, right after the matrix
+  scan:
+    eyebrow: Where we start
+    title: The readiness scan.
+    lead: 'Before anything goes live, encalis checks every cell of your matrix against five questions.'
+    meta: '[N] days · run by encalis agents on your data · [YOUR PRICE]'
+    items:
+      - [Sources, 'Which systems hold each number in each entity, and do they all report on time?']
+      - [Definitions, 'Does it mean the same thing everywhere? For example, when does an order count as booked?']
+      - [Master data, 'Are customers, products, plants and suppliers one list across the group, without duplicates?']
+      - [Reconciliation, 'Does it tie to your month-end close today, and by how much does it miss?']
+      - [Ownership, 'Who answers for each number, and who signs it off?']
+    get: 'Your readiness map, every cell scored, and a rollout plan: which numbers go live first, by when, and at what subscription price. Yours to keep, whether or not you subscribe.'
+
+measured:
+  eyebrow: The success criteria
+  title: How you'll know it works.
+  lead: Don't take our word for it. encalis measures itself every day on your numbers, and reports against the baseline you agree up front.
+  # What is measured: [label, how you can check it, optional examples, optional closing 'and more' item]. An item with examples runs full width.
+  stats:
+    - [Numbers match, 'Sales, operations and Finance work from the same figure, tied to the ledger.']
+    - [On time, 'Book and bill, CPM loads and reports arrive by your agreed hour. Every miss is logged.']
+    - ['New entities, fast', 'An acquired company is in your CPM and book and bill within [N] days.']
+    - ['New systems, fast', 'A new ERP, CRM or plant system is connected within [N] days.']
+    - - 'Granular analysis, easy'
+      - 'Questions that used to take weeks of data work are answered from the same certified numbers, for example:'
+      - - Price erosion by customer and product
+        - Excess inventory by material and plant
+        - Purchase price variance by supplier
+        - Margin lost to discounts and rebates
+        - Overdue receivables by customer
+      - '…and any number, sliced any way you need'
+
+cio:
+  eyebrow: For your CIO
+  title: Your CIO will say yes.
+  lead: Nothing to migrate, nothing to replace. Your data never leaves your platform.
+  link: {text: Talking to your CIO?, url: /information-technology/}
+  items:
+    - [Works alongside your systems, 'SAP, NetSuite, Dynamics, Salesforce, Concur and others.']
+    - [Runs on your data platform, 'Snowflake, Databricks, BigQuery or Fabric.']
+    - [Read-only by default, 'Corrections go back to source only with your approval, with a full audit trail.']
+    - [Every change on record, 'Each change to a number, owner or definition is dated. Restate a month and see what changed, when and who approved it.']
+    - [Isolated and role-based, 'A separate environment per customer, in our cloud or yours. People see only what their role allows. [ADD CERTIFICATIONS]']
+    - [Agents do the heavy lifting, 'Agents map, reconcile and validate continuously. People approve. Every check is a rule you agreed, so numbers stay deterministic.']
+
+faq:
+  eyebrow: FAQ
+  title: Questions CFOs ask
+  items:
+    - q: Do we need an IT project?
+      a: 'Not a long one. Your IT team connects encalis to your systems, or deploys it on your own infrastructure, and reviews access and controls: typically [N] days of IT time, not a project team. Nothing changes in your ERPs or CRMs. After that, the agents do the daily work.'
+    - q: Will we be working with technical people?
+      a: 'No. You are buying software, and the experts who help you get live are finance people, not engineers. They have worked in FP&A, accounting and internal audit, and have closed the books themselves, so they speak your language from the first call.'
+    - q: Does this replace our CPM or BI tool?
+      a: No. encalis delivers certified numbers into the tools you already use. They simply start from data that is already right.
+    - q: What do the agents actually do?
+      a: They connect your sources, propose mappings, reconcile every figure to the ledger and run your validation rules continuously, not once a month. When something drifts, they flag it to its owner with the cause. Your people approve mappings, definitions and corrections.
+    - q: Can we trust numbers checked by AI?
+      a: The agents never invent a figure. Every check is a rule your Finance team agreed, every number traces to a ledger line, and every change is logged with who approved it.
+    - q: What does “certified” mean?
+      a: Reconciled to your ledger and checked against rules you agreed, then signed off by your Finance team. It is not an audit opinion.
+    - q: Will we be locked into encalis?
+      a: 'No. encalis produces standard code on your own data platform. Models, mappings, rules and history stay with you, documented, and keep running without encalis. We want you to stay for the continuous validation, not because of a licence.'
+    - q: How fast is the first entity live?
+      a: Within [N] days for the first entity. Each further entity reuses the same mappings and rules, so it goes live faster.
+
+call:
+  eyebrow: Contact
+  title: Your next entity, ready in days.
+  lead: Tell us about your group. In 30 minutes we will show how encalis brings your next entity into your CPM and daily book and bill, and how its agents keep every number validated.
+  # Where the form posts to (your form service or CRM endpoint). Empty: the button does nothing yet.
+  action: ''
+  fields:
+    - {label: Name, name: name, type: text, autocomplete: name}
+    - {label: Work email, name: email, type: email, autocomplete: email}
+    - {label: Company, name: company, type: text, autocomplete: organization}
+    - {label: Number of legal entities, name: entities, type: text, autocomplete: 'off'}
+  button: Book my demo
+  # Reference quote shown under the intro, next to the form
+  quote: '[Reference quote from your customer, used with their permission.]'
+  quote_name: '[Name, role]'
+  quote_org: '[Family-owned industrial group, EUR 2bn+ revenue]'
+
+landingFooter:
+  text: encalis by Harnesi · Built by a former corporate finance professional and a team that has spent 15 years making the numbers of €2B industrial groups reconcile. [YOUR EMAIL] · [LINKEDIN]
+  note: Product names are trademarks of their respective owners.
+---
+{%- import "landing/macros.njk" as lp -%}
+
+{%- set cellLabels = { r: 'Ready', p: 'Needs preparation', m: 'Missing' } -%}
+
+<!-- Hero -->
+{{ lp.hero(hero, heroCards.finance) }}
+
+<!-- The problem -->
+{{ lp.problem(problem) }}
+
+<!-- Solution -->
+{{ lp.solution(solution) }}
+
+<!-- Method -->
+{{ lp.method(method) }}
+
+<!-- Matrix + readiness scan -->
+<section id="the-certified-numbers" class="lp-section">
+  <div class="wrap">
+    <p class="eyebrow">{{ matrix.eyebrow }}</p>
+    <h2 class="h2">{{ matrix.title }}</h2>
+    <p class="lead">{{ matrix.lead }}</p>
+
+    <div class="mx-box">
+      <div class="mx-scroll">
+        <table class="mx" data-no-tablesaw>
+          <thead>
+            <tr>
+              <th scope="col">What you control</th>
+              <th scope="col">The question it answers</th>
+              {%- for col in matrix.columns %}
+                <th scope="col" class="c">{{ col }}</th>
+              {%- endfor %}
+              <th scope="col" class="c more">+ {{ matrix.more_column }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in matrix.rows %}
+              <tr>
+                <th scope="row" class="k">{{ row.name }}{% if row.badge %} <span class="dbb">{{ row.badge }}</span>{% endif %}</th>
+                <td class="q">{{ row.question }}</td>
+                {%- for cell in row.cells %}
+                  <td class="c">
+                    {%- if cell == '-' -%}
+                      <span class="na" role="img" aria-label="Not applicable">—</span>
+                    {%- else -%}
+                      <span class="cell {{ cell }}" role="img" aria-label="{{ cellLabels[cell] }}"></span>
+                    {%- endif -%}
+                  </td>
+                {%- endfor %}
+                <td class="c more"><span class="cell add" role="img" aria-label="Your own dimensions"></span></td>
+              </tr>
+            {%- endfor %}
+            <tr class="mx-more">
+              <th scope="row" class="k">+ {{ matrix.more_row.name }}</th>
+              <td class="q">{{ matrix.more_row.question }}</td>
+              {%- for col in matrix.columns %}
+                <td class="c"><span class="cell add" role="img" aria-label="Your own numbers"></span></td>
+              {%- endfor %}
+              <td class="c more"><span class="cell add" role="img" aria-label="Your own numbers"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mx-legend">
+        <span class="mx-legend__title">{{ matrix.legend_title }}</span>
+        <span class="mx-legend__item"><span class="cell r"></span>{{ matrix.legend.r }}</span>
+        <span class="mx-legend__item"><span class="cell p"></span>{{ matrix.legend.p }}</span>
+        <span class="mx-legend__item"><span class="cell m"></span>{{ matrix.legend.m }}</span>
+        <span class="mx-legend__item"><span class="na">—</span>{{ matrix.legend.na }}</span>
+        <span class="mx-legend__item"><span class="cell add"></span>{{ matrix.legend.add }}</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Readiness scan -->
+<section id="scan" class="lp-section">
+  <div class="wrap">
+    {{ lp.eyebrow(matrix.scan.eyebrow) }}
+    <h2 class="h2">{{ matrix.scan.title }}</h2>
+    <p class="lead narrow">{{ matrix.scan.lead }}</p>
+    <p class="scan__meta">{{ matrix.scan.meta | ph | safe }}</p>
+    <div class="scan">
+      <div class="scan__grid">
+        {%- for item in matrix.scan.items %}
+          <div>
+            <p class="item-title">{{ item[0] }}</p>
+            <p class="item-text">{{ item[1] }}</p>
+          </div>
+        {%- endfor %}
+      </div>
+      <div class="get">
+        <p class="get__label">You get</p>
+        <p class="get__text">{{ matrix.scan.get }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The success criteria -->
+<section id="the-success-criteria" class="dark proof">
+  <div class="wrap">
+    {{ lp.eyebrow(measured.eyebrow) }}
+    <h2 class="h2">{{ measured.title }}</h2>
+    <p class="lead">{{ measured.lead }}</p>
+    <div class="stats">
+      {%- for stat in measured.stats %}
+        <div class="stat{% if stat[2] %} stat--wide{% endif %}">
+          <p class="stat__value">{{ stat[0] }}</p>
+          <div>
+            <p class="stat__text">{{ stat[1] | ph | safe }}</p>
+            {%- if stat[2] %}
+              <ul class="stat__examples">
+                {%- for ex in stat[2] %}<li>{{ ex }}</li>{%- endfor %}
+                {%- if stat[3] %}<li class="stat__more">{{ stat[3] }}</li>{% endif %}
+              </ul>
+            {%- endif %}
+          </div>
+        </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- For IT -->
+{{ lp.grid(cio) }}
+
+<!-- FAQ -->
+{{ lp.faq(faq) }}
+
+<!-- Call -->
+{{ lp.call(call) }}

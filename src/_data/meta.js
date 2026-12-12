@@ -1,13 +1,13 @@
 export const url = process.env.URL || 'http://localhost:8080';
-export const siteName = 'Site Name';
+export const siteName = 'encalis';
 export const siteDescription =
-  'A short description of what this site is about.';
+  'encalis brings every new legal entity into your CPM and daily book and bill in days, then keeps every figure reconciled to the ledger.';
 export const siteType = 'Organization'; // schema
 export const locale = 'en_EN';
 export const lang = 'en';
 export const skipContent = 'Skip to content';
 export const author = {
-  name: 'Site Name', // i.e. Lene Saile - page / blog author's name. Must be set.
+  name: 'encalis', // i.e. Lene Saile - page / blog author's name. Must be set.
   avatar: '/icon-512x512.png', // path to the author's avatar. In this case just using a favicon.
   email: '', // i.e. hola@lenesaile.com - email of the author
   website: '', // i.e. https.://www.lenesaile.com - the personal site of the author
@@ -20,12 +20,12 @@ export const creator = {
   social: 'https://front-end.social/@lene'
 };
 export const pathToSvgLogo = 'src/assets/svg/brand/logo-spaced.svg'; // used for favicon generation
-export const themeColor = '#4B5563'; //  Manifest: defines the default theme color for the application
-export const themeLight = '#f8f8f9'; // used for meta tag theme-color, if light colors are prefered. best use value set for light bg
-export const themeDark = '#212222'; // used for meta tag theme-color, if dark colors are prefered. best use value set for dark bg
+export const themeColor = '#111827'; //  Manifest: defines the default theme color for the application
+export const themeLight = '#fbfaf7'; // used for meta tag theme-color, if light colors are prefered. best use value set for light bg
+export const themeDark = '#111827'; // used for meta tag theme-color, if dark colors are prefered. best use value set for dark bg
 export const opengraph_default = '/assets/images/template/opengraph-default.jpg'; // fallback/default meta image
 export const opengraph_default_alt =
-  'Visible content: Site Name'; // alt text for default meta image"
+  'Visible content: encalis'; // alt text for default meta image"
 export const blog = {
   // RSS feed
   name: 'Blog',

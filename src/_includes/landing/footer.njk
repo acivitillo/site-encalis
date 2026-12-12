@@ -1,0 +1,14 @@
+<footer class="lp-footer">
+  <div class="lp-footer__inner">
+    <span class="wordmark" aria-label="{{ meta.siteName }}">{% include "landing/wordmark.njk" %}</span>
+    <div class="lp-footer__text">
+      <p>{{ landingFooter.text | ph | safe }}</p>
+      <p>{{ landingFooter.note }}</p>
+      {%- if navigation.bottom %}
+        <p class="lp-footer__links">
+          {%- for item in navigation.bottom %}<a href="{{ item.url }}">{{ item.text }}</a>{% endfor -%}
+        </p>
+      {%- endif %}
+    </div>
+  </div>
+</footer>

@@ -36,6 +36,7 @@ export default async function (eleventyConfig) {
 
   // --------------------- layout aliases
   eleventyConfig.addLayoutAlias('base', 'base.njk');
+  eleventyConfig.addLayoutAlias('landing', 'landing.njk');
   eleventyConfig.addLayoutAlias('page', 'page.njk');
   eleventyConfig.addLayoutAlias('post', 'post.njk');
   eleventyConfig.addLayoutAlias('case_study', 'case_study.njk');
@@ -94,6 +95,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('alphabetic', filters.sortAlphabetically);
   eleventyConfig.addFilter('slugify', filters.slugifyString);
   eleventyConfig.addFilter('sortByOrderIndex', filters.sortByOrderIndex);
+  eleventyConfig.addFilter('ph', filters.placeholders);
 
   // --------------------- Shortcodes
   eleventyConfig.addShortcode('svg', shortcodes.svgShortcode);

@@ -1,0 +1,162 @@
+---
+title: encalis for IT · One customer, product and entity list across every ERP
+description: encalis connects your systems, builds and maintains golden master data, and keeps it reconciled on your own data platform. No migration. No ERP change.
+layout: landing
+permalink: /information-technology/index.html
+nav:
+  - {text: How it works, url: '#the-process'}
+  - {text: Architecture, url: '#architecture'}
+  - {text: No lock-in, url: '#transfer'}
+  - {text: FAQ, url: '#faq'}
+  - {text: For Finance, url: /finance/}
+header_cta: {text: Book a technical walkthrough, url: '#call'}
+
+# Text in [UPPERCASE BRACKETS] is a placeholder: it renders highlighted until you replace it.
+
+hero:
+  eyebrow: For CIOs and heads of data
+  title: One customer, product and entity list across every ERP.
+  title_accent: Kept right every day.
+  lead: encalis connects your systems, builds and maintains golden master data, and keeps it reconciled on your own data platform. No migration. No ERP change.
+  primary: {text: Book a technical walkthrough, url: '#call'}
+  secondary: {text: See the architecture, url: '#architecture'}
+  strip: [No migration, No ERP change, Runs on your data platform]
+
+free:
+  title: Free to run IT.
+  lead: Your team keeps control of systems and access. We do the integration and master-data work underneath, every day, and answer for the result.
+  items:
+    - Free from point-to-point integrations nobody owns
+    - Free from duplicate customers and products across ERPs
+    - Free from a new IT project for every acquisition
+    - Free from Finance shadow spreadsheets
+    - Free from tickets from Finance asking whose number is right
+
+method:
+  eyebrow: The encalis method
+  title: Prepare. Certify. Keep.
+  lead: 'Every entity and every master-data domain goes through the same three steps. The third one never ends: that is the point.'
+  steps:
+    - num: '01'
+      title: Prepare
+      text: We connect each entity's systems, map them to your group definitions, and build golden records for customers, products, plants and suppliers.
+      see: Every source connected, golden records built.
+    - num: '02'
+      title: Certify
+      text: Data-quality and reconciliation rules are agreed with Finance and IT, tested, and signed off before anything goes live.
+      see: Rules on record, signed off by both teams.
+    - num: 03 · EVERY DAY
+      title: Keep
+      accent: true
+      text: We monitor every source daily, fix drift at the source, and onboard new entities in days.
+      see: Clean master data every morning.
+
+architecture:
+  id: architecture
+  eyebrow: Architecture
+  title: Built to pass your architecture review.
+  lead: Nothing to migrate, nothing to replace. Your data never leaves your platform.
+  items:
+    - [Runs on your data platform, 'Snowflake, Databricks, BigQuery or Fabric.']
+    - [Works alongside your systems, 'SAP, NetSuite, Dynamics, Salesforce and others. No ERP change.']
+    - [Read-only by default, 'Corrections go back to source only with your approval.']
+    - [Full audit trail, 'Every change to a record, mapping or rule is dated, with who approved it.']
+    - [Isolated per customer, 'A separate environment per customer, in our cloud or yours.']
+    - [Role-based access, 'People see only what their role allows. [ADD CERTIFICATIONS]']
+
+transfer:
+  title: No lock-in. Build. Operate. Transfer.
+  lead: Everything runs on your platform from day one, so taking it in-house is a handover, not a migration.
+  cards:
+    - label: Build
+      title: On your platform
+      text: We connect your sources and build the models, golden records and rules on your data platform.
+    - label: Operate
+      title: Kept right every day
+      text: We run the daily monitoring, fix drift at the source and onboard new entities, against service levels you agree.
+    - label: Transfer
+      title: Yours to run
+      text: After [N] months you can take the operation in-house, with our runbooks and training.
+
+proof:
+  eyebrow: Case study
+  text: '[Client]: integration and MDM across [N] entities in [N] weeks.'
+  note: '[Industry, revenue, systems involved]'
+
+finance:
+  title: Why Finance will thank you.
+  lead: "The same master data powers your CFO's daily book and bill and board pack. One customer list, one product list, one entity list: the numbers stop disagreeing, and the tickets stop coming."
+  link: {text: Show your CFO, url: /finance/}
+
+faq:
+  title: Questions IT asks
+  items:
+    - q: Do we need to replace our MDM or ETL tool?
+      a: No. We work alongside the tools you already run and build on your data platform. Nothing is ripped out.
+    - q: How do you access our systems?
+      a: Read-only by default, through connections your team grants and can revoke. Corrections go back to source only with your approval, with a full audit trail.
+    - q: Who owns the data models?
+      a: You do. Models, mappings and rules live on your platform and are documented as we build them.
+    - q: What happens at handover?
+      a: After [N] months you can take the operation in-house. Everything already runs on your platform, so your team takes over with our runbooks and training.
+
+call:
+  title: Book a technical walkthrough.
+  lead: Tell us about your systems. We will walk your team through how encalis would connect them, build your golden records and keep them reconciled.
+  # Where the form posts to (your form service or CRM endpoint). Empty: the button does nothing yet.
+  action: ''
+  fields:
+    - {label: Name, name: name, type: text, autocomplete: name}
+    - {label: Work email, name: email, type: email, autocomplete: email}
+    - {label: Company, name: company, type: text, autocomplete: organization}
+    - {label: Number of ERPs, name: erps, type: text, autocomplete: 'off'}
+  button: Book my walkthrough
+
+landingFooter:
+  text: encalis by Harnesi · Built by a former corporate finance professional and a team that has spent 15 years making the numbers of €2B industrial groups reconcile. [YOUR EMAIL] · [LINKEDIN]
+  note: Product names are trademarks of their respective owners.
+---
+{%- import "landing/macros.njk" as lp -%}
+
+{{ lp.hero(hero, heroCards.it) }}
+
+{{ lp.freeFrom(free) }}
+
+{{ lp.method(method) }}
+
+{{ lp.grid(architecture) }}
+
+<!-- No lock-in -->
+<section id="transfer" class="lp-section terms">
+  <div class="wrap">
+    <h2 class="h2">{{ transfer.title }}</h2>
+    <p class="lead narrow">{{ transfer.lead }}</p>
+    {{ lp.cards(transfer.cards) }}
+  </div>
+</section>
+
+<!-- Proof -->
+<section class="dark">
+  <div class="wrap">
+    {{ lp.eyebrow(proof.eyebrow) }}
+    <p class="case">{{ proof.text | ph | safe }}</p>
+    <p class="case-note">{{ proof.note }}</p>
+  </div>
+</section>
+
+<!-- Why Finance will thank you -->
+<section class="lp-section">
+  <div class="wrap split">
+    <div class="reports__intro">
+      <h2 class="h2">{{ finance.title }}</h2>
+    </div>
+    <div class="finance__body">
+      <p class="lead">{{ finance.lead }}</p>
+      <p class="more"><a href="{{ finance.link.url }}">{{ finance.link.text }} <span class="arrow">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+{{ lp.faq(faq) }}
+
+{{ lp.call(call) }}

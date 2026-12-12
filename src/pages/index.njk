@@ -1,171 +1,104 @@
 ---
-title: Site Name
-description: A short description of what this site is about.
-layout: modular
+title: encalis · One set of numbers the whole group trusts
+description: encalis connects every entity's systems, certifies the numbers against the ledger and keeps them right every day, on your own data platform. For Finance and for IT.
+layout: landing
 permalink: /index.html
-bodyClass: home
-mainClass: scroll-fade-up-h2s
-sections:
-  - type: hero
-    internal_name: Hero
-    title: A _clear_ headline that says _what_ you do.
-    subtitle: |-
-      One or two sentences that explain the value you bring and who it is for.
+# Single-screen page: hero only. No header bar (the wordmark sits above the eyebrow) and no footer;
+# the footer with contact and legal links is on /finance/ and /information-technology/.
+bodyClass: landing--single
+hide_header: true
+hide_footer: true
 
-      A second short paragraph that adds a supporting detail.
-    button_text: Get in touch
-    button_target: https://example.com/book-a-call
-    preset_image: ''
-    image: ./src/assets/images/backgrounds/background-01.jpg
-    image_alt: ''
-    video: null
-    appearance:
-      theme: background-default
-      accent: teal
-      align: left
-      height: cover
-      background: teal-800
-      content_block: center
-      divider: divider/soft
-      divider_class: ''
-    region_space: xl-2xl
-  - type: text
-    internal_name: Intro
-    title: A short statement of the problem you solve, with **the key part emphasised**.
-    appearance:
-      theme: background-default
-      accent: default
-      align: left
-      width: feature
-      title_size: small
-      body_size: default
-    content: ''
-    content_left: |-
-      A paragraph that describes the situation your audience is in.
+hero:
+  eyebrow: For multi-entity groups
+  title: Certified data the whole group can trust.
+  title_accent: Ready when you need it.
+  lead: encalis agents connect every legal entity and system, certify data as it moves, and keep it reconciled to trusted sources like your ledger. All on your own data platform. No changes to your ERPs or other systems.
+  primary: {text: Book a call, url: /finance/#call}
 
-      A second paragraph that explains why it matters.
-    content_right: |-
-      - First pain point
-      - Second pain point
-      - Third pain point
-    decoration: ''
-  - type: statement
-    internal_name: Statement
-    title: A bold statement that sums up your approach. **\***
-    subtitle: '**\*** A footnote that qualifies or expands on the statement.'
-    appearance:
-      theme: teal
-      accent: teal
-      align: left
-      width: feature
-      body_size: small
-    decoration: brand/waves
-    eyebrow: ''
-  - type: statement
-    internal_name: The Goal
-    title: Describe the outcome your audience wants to reach.
-    subtitle: |-
-      A supporting paragraph that explains how you help them get there.
+# Audience switcher in the hero. `card` names an entry of src/_data/heroCards.yaml.
+# Open a tab directly with /?for=it
+switcher:
+  - id: finance
+    tab: For Finance
+    card: finance
+    line: Your numbers and reports, ready every morning.
+    link: {text: See encalis for Finance, url: /finance/}
+  - id: it
+    tab: For IT
+    card: it
+    line: Integration that checks the data, not just the delivery.
+    link: {text: See encalis for IT, url: /information-technology/}
 
-      A short closing line.
-    appearance:
-      theme: teal-dark
-      accent: default
-      align: center
-      width: feature
-      body_size: default
-    decoration: ''
-    eyebrow: The Goal?
-  - type: process
-    internal_name: Benefits
-    title: ''
-    subtitle: ''
-    appearance:
-      theme: background-accent
-      accent: default
-      align: left
-    decoration: brand/rings
-    items:
-      - title: First benefit
-        content: A one-sentence explanation of the first benefit.
-      - title: Second benefit
-        content: A one-sentence explanation of the second benefit.
-      - title: Third benefit
-        content: A one-sentence explanation of the third benefit.
-      - title: Fourth benefit
-        content: A one-sentence explanation of the fourth benefit.
-    title1: The impact on
-    title2: your business
-  - type: team
-    internal_name: Who we are
-    title: Who We Are
-    appearance:
-      theme: background-default
-      accent: default
-      width: feature
-      filter: show_on_about
-      header_layout: thirds
-    content: |-
-      A short introduction to the people behind the work.
-
-      Describe the experience you bring and **what makes your approach different.**
-  - type: list
-    internal_name: Challenges
-    title: Common challenges
-    appearance:
-      theme: background-default
-      accent: purple
-      align: left
-      width: feature
-      variant: definition
-      checks: false
-      bordered: false
-      highlight_header: true
-    content: An introduction to the challenges your audience faces.
-    items:
-      - title: First challenge
-        content: A short description of the first challenge.
-      - title: Second challenge
-        content: A short description of the second challenge.
-      - title: Third challenge
-        content: A short description of the third challenge.
-      - title: Fourth challenge
-        content: A short description of the fourth challenge.
-  - type: services
-    internal_name: Services
-    title: What We Offer
-    appearance:
-      theme: teal-dark
-      accent: default
-      width: content
-    decoration: brand/arrows
-    items:
-      - title: One
-        prefix: Service
-        description: |-
-          A one-line summary of the first service.
-
-          - First deliverable
-          - Second deliverable
-          - Third deliverable
-      - title: Two
-        prefix: Service
-        description: |-
-          A one-line summary of the second service.
-
-          - First deliverable
-          - Second deliverable
-          - Third deliverable
-  - type: posts
-    internal_name: Insights
-    title: Latest Insights
-    appearance:
-      count: 3
-      theme: background-default
-      accent: default
-      align: left
-      width: feature
-      card_layout: '3'
-    intro: Selected articles. Check the blog for more.
-    title_href: /insights/
 ---
+{%- import "landing/macros.njk" as lp -%}
+
+<!-- Hero: copy left, audience switcher right -->
+<section id="top" class="hero hero--home">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <a href="/" class="wordmark home-brand" aria-label="{{ meta.siteName }}">{% include "landing/wordmark.njk" %}</a>
+      {{ lp.eyebrow(hero.eyebrow) }}
+      <h1>{{ hero.title }} <em>{{ hero.title_accent }}</em></h1>
+      <p class="hero__lead">{{ hero.lead }}</p>
+      <div class="hero__actions">
+        {{ lp.btn(hero.primary) }}
+      </div>
+    </div>
+
+    <div class="switcher" data-switcher>
+      <div class="switcher__bar">
+        <div class="switcher__tabs" role="tablist" aria-label="Choose your view">
+          {%- for s in switcher %}
+            <button type="button" role="tab" id="tab-{{ s.id }}" aria-controls="panel-{{ s.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}">{{ s.tab }}</button>
+          {%- endfor %}
+        </div>
+        <span class="switcher__tag">Illustrative</span>
+      </div>
+      <div class="switcher__panels">
+        {%- for s in switcher %}
+          <div class="switcher__panel" role="tabpanel" id="panel-{{ s.id }}" aria-labelledby="tab-{{ s.id }}" data-active="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} inert{% endif %}>
+            {{ lp.card(heroCards[s.card], true) }}
+            <div class="switcher__cta">
+              <p>{{ s.line }}</p>
+              <a class="btn" href="{{ s.link.url }}">{{ s.link.text }} <span class="arrow">→</span></a>
+            </div>
+          </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  // Audience switcher: WAI-ARIA tabs (arrow keys, Home, End), crossfade, optional ?for=<id>.
+  (() => {
+    const root = document.querySelector('[data-switcher]');
+    if (!root) return;
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const select = (tab, focus) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        panel.dataset.active = on;
+        panel.inert = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        const next = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(tabs[(next + tabs.length) % tabs.length], true);
+      });
+    });
+    const wanted = new URLSearchParams(location.search).get('for');
+    const initial = tabs.find(t => t.id === 'tab-' + wanted);
+    if (initial) select(initial);
+  })();
+</script>

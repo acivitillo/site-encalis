@@ -5,11 +5,11 @@
   "items": [
     {
       "name": "small",
-      "value": "1.5px"
+      "value": "0"
     },
     {
       "name": "Medium",
-      "value": "3px"
+      "value": "0"
     },
     {
       "name": "Full",

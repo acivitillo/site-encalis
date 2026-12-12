@@ -3,8 +3,7 @@
 
   <div class="popout | relative repel ontop gutter-3xs">
     <a href="/" class="logo | cluster gutter-2xs" {% if page.url == "/" %}aria-current="page"{% endif %}>
-      {% svg "brand/logo" %}
-      <span class="logo__text">{{ meta.siteName }}</span>
+      <span class="logo__text" aria-label="{{ meta.siteName }}">encal<span class="logo__i">ı<i aria-hidden="true"></i></span>s</span>
     </a>
 
     <!-- Search Wrapper for Both Views -->

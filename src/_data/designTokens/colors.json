@@ -4,175 +4,175 @@
   "items": [
     {
       "name": "Gray 100",
-      "value": "#f5f5f5"
+      "value": "#f6f5f4"
     },
     {
       "name": "Gray 200",
-      "value": "#dedede"
+      "value": "#dededd"
     },
     {
       "name": "Gray 300",
-      "value": "#aeaeae"
+      "value": "#aeaead"
     },
     {
       "name": "Gray 400",
-      "value": "#808081"
+      "value": "#81807e"
     },
     {
       "name": "Gray 500",
-      "value": "#636364"
+      "value": "#646361"
     },
     {
       "name": "Gray 600",
-      "value": "#474849"
+      "value": "#494745"
     },
     {
       "name": "Gray 700",
-      "value": "#3a3a3b"
+      "value": "#3c3a38"
     },
     {
       "name": "Gray 800",
-      "value": "#2d2e2f"
+      "value": "#2f2e2c"
     },
     {
       "name": "Gray 900",
-      "value": "#242425"
+      "value": "#252422"
     },
     {
       "name": "Purple 100",
-      "value": "#f1efff"
+      "value": "#fbf0e2"
     },
     {
       "name": "Purple 200",
-      "value": "#eae5ff"
+      "value": "#ffe7c5"
     },
     {
       "name": "Purple 300",
-      "value": "#cfc5ff"
+      "value": "#f4c98d"
     },
     {
       "name": "Purple 400",
-      "value": "#ada0f7"
+      "value": "#d5a45e"
     },
     {
       "name": "Purple 500",
-      "value": "#8675d3"
+      "value": "#ae7b25"
     },
     {
       "name": "Purple 600",
-      "value": "#6451ab"
+      "value": "#895700"
     },
     {
       "name": "Purple 700",
-      "value": "#4e3a92"
+      "value": "#714100"
     },
     {
       "name": "Purple 800",
-      "value": "#3e2e75"
+      "value": "#5a3300"
     },
     {
       "name": "Purple 900",
-      "value": "#170c35"
+      "value": "#261000"
     },
     {
       "name": "Teal 100",
-      "value": "#e4f6f8"
+      "value": "#e9f3ff"
     },
     {
       "name": "Teal 200",
-      "value": "#c9f4fa"
+      "value": "#d6eeff"
     },
     {
       "name": "Teal 300",
-      "value": "#92e0ea"
+      "value": "#add5ff"
     },
     {
       "name": "Teal 400",
-      "value": "#61beca"
+      "value": "#84b2e6"
     },
     {
       "name": "Teal 500",
-      "value": "#1e97a4"
+      "value": "#5889c1"
     },
     {
       "name": "Teal 600",
-      "value": "#00737f"
+      "value": "#35659b"
     },
     {
       "name": "Teal 700",
-      "value": "#005b68"
+      "value": "#1e4e82"
     },
     {
       "name": "Teal 800",
-      "value": "#004953"
+      "value": "#173e68"
     },
     {
       "name": "Teal 900",
-      "value": "#001c22"
+      "value": "#02162e"
     },
     {
       "name": "Navy 100",
-      "value": "#f0f0ff"
+      "value": "#f0f2f6"
     },
     {
       "name": "Navy 200",
-      "value": "#e6e7ff"
+      "value": "#e6ebf5"
     },
     {
       "name": "Navy 300",
-      "value": "#c9caff"
+      "value": "#c9d1e2"
     },
     {
       "name": "Navy 400",
-      "value": "#a6a5ec"
+      "value": "#a5aec1"
     },
     {
       "name": "Navy 500",
-      "value": "#7e7cc7"
+      "value": "#7d869a"
     },
     {
       "name": "Navy 600",
-      "value": "#5c59a0"
+      "value": "#5a6376"
     },
     {
       "name": "Navy 700",
-      "value": "#474287"
+      "value": "#444d5f"
     },
     {
       "name": "Navy 800",
-      "value": "#38346d"
+      "value": "#363d4c"
     },
     {
       "name": "Navy 900",
-      "value": "#141030"
+      "value": "#12161e"
     },
     {
       "name": "Purple",
-      "value": "#9484E3"
+      "value": "#b7832f"
     },
     {
       "name": "Purple Subdued",
-      "value": "#9488d4"
+      "value": "#af8649"
     },
     {
       "name": "Teal",
-      "value": "#0E909D"
+      "value": "#2f5f94"
     },
     {
       "name": "Teal Subdued",
-      "value": "#3b8d97"
+      "value": "#3a5f89"
     },
     {
       "name": "Navy",
-      "value": "#1F1254"
+      "value": "#111827"
     },
     {
       "name": "Navy Subdued",
-      "value": "#1e184a"
+      "value": "#121824"
     },
     {
       "name": "Navy Dark",
-      "value": "#090632"
+      "value": "#0b1020"
     }
   ]
 }

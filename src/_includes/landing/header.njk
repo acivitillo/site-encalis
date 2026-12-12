@@ -1,0 +1,18 @@
+{#- Per-page nav and button come from front matter (`nav`, `header_cta`), else the site defaults. -#}
+{%- set headerNav = nav or navigation.top -%}
+{%- set headerCta = header_cta or { text: meta.book_call, url: meta.book_call_link } -%}
+<header class="lp-header">
+  <div class="lp-header__inner">
+    <a href="/" class="wordmark" aria-label="{{ meta.siteName }}">{% include "landing/wordmark.njk" %}</a>
+    {%- if headerNav | length %}
+      <nav class="nav-links" aria-label="Main">
+        {%- for item in headerNav %}
+          <a href="{{ item.url }}">{{ item.text }}</a>
+        {%- endfor %}
+      </nav>
+    {%- endif %}
+    {%- if headerCta.url %}
+      <a href="{{ headerCta.url }}" class="btn">{{ headerCta.text }}</a>
+    {%- endif %}
+  </div>
+</header>

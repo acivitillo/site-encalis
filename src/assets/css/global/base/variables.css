@@ -4,8 +4,8 @@
   --gutter: var(--space-m-l);
   --transition-duration: 250ms;
   --transition-timing: ease;
-  --tracking: -0.05ch;
-  --tracking-s: -0.075ch;
+  --tracking: -0.018em;
+  --tracking-s: -0.018em;
   --tracking-wide: 0.05ch;
   --stroke: 1px solid var(--color-bg-accent-2);
 
@@ -31,13 +31,13 @@
 /* Default / Light theme specific variables */
 :root,
 :root[data-theme='light'] {
-  --color-text: var(--color-gray-900);
-  --color-text-accent: var(--color-gray-800);
-  --color-text-accent-2: var(--color-gray-500);
-  --color-bg: white;
-  --color-bg-accent: var(--color-gray-100);
-  --color-bg-accent-2: var(--color-gray-200);
-  --color-bg-accent-3: var(--color-gray-300);
+  --color-text: var(--color-navy);
+  --color-text-accent: #3a3f4a;
+  --color-text-accent-2: #6f6a63;
+  --color-bg: #fbfaf7;
+  --color-bg-accent: #f3f1ec;
+  --color-bg-accent-2: #dedad2;
+  --color-bg-accent-3: #e9e6df;
   --color-teal-accent: var(--color-teal-100);
   --color-teal-accent-2: var(--color-teal-800);
   --color-teal-accent-3: var(--color-teal-300);

@@ -1,0 +1,43 @@
+# The illustrative "this morning" cards. One source for each card, used by:
+#   finance → /finance/ hero and the Finance tab of the home page switcher
+#   it      → /information-technology/ hero and the IT tab of the home page switcher
+# Text in [UPPERCASE BRACKETS] is a placeholder: it renders highlighted until you replace it.
+
+finance:
+  label: This morning
+  title: Daily book and bill
+  sub: Billings vs. ledger revenue
+  published: Published 07:52
+  status: Reconciled
+  bars: [46, 58, 52, 64, 61, 70, 67, 74, 72, 80, 77, 86]
+  chart_label: 'Illustrative chart: billings track ledger revenue over twelve days'
+  legend: [Billings, Ledger revenue]
+  rows:
+    - [Entities kept ready, '[N] of [N]']
+    - [New entity (acquired), 'Certify · day [N]']
+  gap_title: 'Largest gap today: Austria bookings below plan'
+  gap_text: Two large orders moved to January.
+  gap_owner: 'Owner: Sales Austria'
+  check: 'Data check passed: all [N] systems reported by 06:12.'
+
+it:
+  label: This morning
+  title: Data quality
+  sub: Every interface, checked before delivery
+  published: Checked 06:12
+  status: Delivered
+  meters_title: Score per interface
+  # score = shown value; width = bar length in % (the bar spans 90–100); warn = below threshold (amber)
+  meters:
+    - {name: SAP Germany → CPM, score: '99.8%', width: 98}
+    - {name: NetSuite US → CPM, score: '99.4%', width: 94}
+    - {name: Salesforce → customer master, score: '98.9%', width: 89}
+    - {name: Dynamics Austria → CPM, score: '94.1%', width: 41, warn: true}
+  quarantine_title: 'Quarantined today: 3 records'
+  quarantine:
+    - {what: 2 customers · Dynamics Austria, reason: No VAT ID, owner: Master data Austria}
+    - {what: 1 invoice · NetSuite US, reason: Unknown product code, owner: Billing US}
+  rows:
+    - [Golden-record coverage, '[N]% of customers']
+    - [Reconciliation vs ledger, 'Within tolerance']
+  check: 'Delivered after checks passed: [N] of [N] interfaces.'
