@@ -1,6 +1,7 @@
 # The illustrative "this morning" cards. One source for each card, used by:
 #   finance → /finance/ hero and the Finance tab of the home page switcher
-#   it      → /information-technology/ hero and the IT tab of the home page switcher
+#   it      → /information-technology/ hero (page not linked from the nav)
+#   data    → /data-analytics/ hero and the Data & Analytics tab of the home page switcher
 # Text in [UPPERCASE BRACKETS] is a placeholder: it renders highlighted until you replace it.
 
 finance:
@@ -41,3 +42,25 @@ it:
     - [Golden-record coverage, '[N]% of customers']
     - [Reconciliation vs ledger, 'Within tolerance']
   check: 'Delivered after checks passed: [N] of [N] interfaces.'
+
+data:
+  label: This morning
+  title: Certified facts and dimensions
+  sub: Every fact checked against its control total
+  published: Certified 06:12
+  status: Delivered
+  meters_title: Reconciled to control total
+  # score = shown value; width = bar length in % (the bar spans 90–100); warn = below threshold (amber)
+  meters:
+    - {name: Billings → ledger, score: '100%', width: 100}
+    - {name: Bookings → SAP orders, score: '99.7%', width: 97}
+    - {name: Inventory → stock balances, score: '99.2%', width: 92}
+    - {name: Commissions → billings, score: '95.3%', width: 53, warn: true}
+  quarantine_title: 'Held back today: 2 records'
+  quarantine:
+    - {what: 1 customer · SAP, reason: Ship-to created as sold-to, owner: Customer master Germany}
+    - {what: 1 product · Salesforce, reason: No match in product dimension, owner: Product management}
+  rows:
+    - [Dimensions conformed, '[N] of [N]']
+    - [Dashboards on certified data, '[N] of [N]']
+  check: 'Delivered after checks passed: [N] of [N] fact tables.'

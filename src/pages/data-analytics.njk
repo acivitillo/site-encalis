@@ -1,0 +1,234 @@
+---
+title: encalis for Data & Analytics · The same metrics and data for AI, analysts and the business
+description: encalis delivers certified facts and dimensions on your data platform. Facts reconciled to the ledger and source totals, dimensions governed by business rules and their owners. Your teams build marts, Power BI dashboards and GenBI on top.
+layout: landing
+permalink: /data-analytics/index.html
+nav:
+  - {text: For Data & Analytics, url: '#top', switch: true}  # arrow opens navigation.landings
+  - {text: The problem, url: '#the-problem'}
+  - {text: The solution, url: '#the-solution'}
+  - {text: The process, url: '#the-process'}
+  - {text: The standard model, url: '#the-standard-model'}
+  - {text: The success criteria, url: '#the-success-criteria'}
+  - {text: FAQ, url: '#faq'}
+header_cta: {text: Book a walkthrough, url: '#call'}
+
+# Text in [UPPERCASE BRACKETS] is a placeholder: it renders highlighted until you replace it.
+
+hero:
+  eyebrow: For heads of data and analytics
+  title: The same metrics and data.
+  title_accent: For AI, analysts and the business.
+  lead: 'encalis delivers certified facts and dimensions on your data platform: facts reconciled to source totals, dimensions governed by their owners. Your teams build dashboards and GenBI on top. No platform rewrite. No key-person risk.'
+  primary: {text: Book a technical walkthrough, url: '#call'}
+  secondary: {text: See the solution, url: '#the-solution'}
+  strip: [Facts reconciled, Dimensions governed, Runs on your data platform]
+
+problem:
+  eyebrow: The problem
+  title: Every team builds its own truth.
+  lead: "Finance, Supply Chain, Commercial Ops and every analytics team model the same customer, product and sale their own way. Dashboards disagree, GenBI repeats the disagreement, and the logic that holds it together lives in a few people's heads."
+  # Each group: [the problem, [examples of how it shows up], optional label above the examples]
+  groups:
+    - - Dashboards that disagree
+      - - Finance and Commercial Ops bring different sales figures to the same meeting
+        - Every data mart has its own customer and product dimension
+        - Analysts spend their week explaining differences instead of analysing
+    - - GenBI that answers confidently, and wrongly
+      - - The same question gets a different answer depending on which mart it reads
+        - Pilots impress in the demo, then stall because nobody can vouch for the number
+    - - Errors fixed by hand, again and again
+      - - Ship-to addresses created as sold-to customers in SAP, so goods go to the wrong address
+        - Integrations copy the error into CRM, warehouse and billing
+        - People fix it downstream every month, in shadow processes nobody budgets for
+    - - The logic lives in people, not systems
+      - - Commission, territory and pricing rules buried in legacy code only one person understands
+        - Senior data modellers you cannot hire, or keep
+
+solution:
+  eyebrow: The solution
+  title: One certified layer between sources and marts.
+  lead: Agents certify facts and dimensions once. Every mart, dashboard and AI answer starts from them.
+  # Step labels above the diagram: Collect over the inputs, Validate over the centre, Distribute over the outputs
+  flow_steps: ['01 · Collect', '02 · Validate', '03 · Distribute']
+  sources_title: Your sources, every entity
+  sources:
+    - [SAP, ERP]
+    - [Dynamics, ERP Austria]
+    - [Salesforce, CRM]
+    - [Plant systems, MES]
+    - [Mapping tables, Kept by the business]
+  sources_new: New source
+  core_label: Certified facts and dimensions
+  core_where: On your data platform
+  core_lists: [One customer dimension, One product dimension, Facts on the standard model]
+  core_checks: [Facts reconciled to control totals, Dimensions checked against business rules, Approved by data owners]
+  core_agents: Agents validate every day
+  outputs_title: Your marts, dashboards and AI
+  outputs:
+    - [Finance marts, 'CPM, close and management reporting']
+    - [Commercial marts, 'Bookings, pricing, commissions, territories']
+    - [Supply chain marts, 'Inventory, purchasing, plants']
+    - [Power BI, The same number on every dashboard]
+    - [GenBI and AI agents, One answer per question]
+    - [Ad-hoc analysis, 'Any slice, on certified data']
+
+method:
+  eyebrow: The process
+  title: Collect. Validate. Distribute.
+  lead: Agents do the work. Your team steps in only to decide.
+  # Label shown above all three steps
+  band: Continuously · every day, or as often as you need
+  steps:
+    - num: '01'
+      title: Collect
+      # roles: [label, text] pairs; the first is the agents, the second your people
+      roles:
+        - [Agents, 'Land every source in staging, map it to the encalis standard model, and find errors at the source.']
+        - [Your team, Steps in only when a new mapping needs approval.]
+      see: Every source mapped. New ones join in days.
+    - num: '02'
+      title: Validate
+      roles:
+        - [Agents, 'Reconcile every fact to its control total, from the ledger to source balances, and check every dimension against your business rules and mapping tables.']
+        - [Your team, 'Steps in only when a check fails: the data owner decides the fix.']
+      see: Certified facts and dimensions, traceable line by line.
+    - num: '03'
+      title: Distribute
+      roles:
+        - [Agents, 'Publish certified fact and dimension schemas on schedule, ready for your marts, Power BI and GenBI.']
+        - [Your team, 'Builds the marts, dashboards and AI use cases your internal customers ask for.']
+      see: 'Every team builds on the same facts and dimensions, right every morning.'
+
+matrix:
+  id: the-standard-model
+  eyebrow: The standard model
+  title: Every fact, by every dimension, certified.
+  lead: Start with the facts your internal customers argue about most. Every next one reuses the same dimensions and goes live faster.
+  head: [Fact, The question it answers]
+  columns: [Customer, Product, Entity, Territory, Plant, Supplier]
+  # Extra column and row: the client's own dimensions and facts, beyond the samples above
+  more_column: Your own
+  more_row: {name: Your own, question: 'Engineering hours, warranty claims, energy cost: any fact you need.'}
+  # r = ready to certify, p = needs preparation, m = missing today, - = not a way you slice it
+  rows:
+    - {name: Bookings, badge: GenBI first, question: Are we booking enough to hit plan?, cells: [r, p, r, p, p, '-']}
+    - {name: Billings, badge: GenBI first, question: Do Finance and Commercial Ops see the same sales?, cells: [r, r, r, p, p, '-']}
+    - {name: Margin, question: Are orders priced at the margin we planned?, cells: [p, p, r, m, m, '-']}
+    - {name: Commissions, question: Is every rep paid on the right sales and territory?, cells: [p, p, r, m, '-', '-']}
+    - {name: Backlog, question: Will our plants have enough work next month?, cells: [r, p, r, '-', m, '-']}
+    - {name: Inventory, question: Where is cash stuck in stock?, cells: ['-', p, r, '-', r, m]}
+    - {name: Purchases, question: Are we buying within budget and at the right price?, cells: ['-', m, r, '-', r, p]}
+    - {name: Receivables, question: 'Who owes us money, and how late is it?', cells: [r, '-', r, p, '-', '-']}
+    - {name: Opex, question: 'Which costs are over budget, and why?', cells: ['-', '-', r, '-', p, p]}
+  legend_title: Sample readiness map (illustrative)
+  legend:
+    r: Ready to certify
+    p: Needs preparation
+    m: Missing today
+    na: Not a way you slice it
+    add: Yours to add
+  link: {text: Where do your facts and dimensions stand? Start with the readiness scan, url: /readiness-scan/}
+
+measured:
+  eyebrow: The success criteria
+  title: How you'll know it works.
+  lead: Don't take our word for it. encalis measures itself every day on your data, and reports against the baseline you agree up front.
+  # What is measured: [label, how you can check it, optional examples, optional closing 'and more' item]. An item with examples runs full width.
+  stats:
+    - [Dashboards agree, 'Every mart and dashboard shows the same figure for the same fact, tied to its control total.']
+    - [On time, 'Certified facts and dimensions land by your agreed hour. Every miss is logged.']
+    - [Logic on record, "Every mapping, rule and owner is documented and versioned, not held in one person's head."]
+    - ['New sources, fast', 'A new ERP, CRM or acquired company is mapped to the standard model within [N] days.']
+    - - 'GenBI in production, not in pilots'
+      - 'AI assistants answer from certified facts and dimensions, not from whichever mart they find first, for example:'
+      - - Sales by territory, answered the same way in every tool
+        - Margin by customer and product
+        - Inventory by plant and material
+        - Commissions on certified sales
+        - Supplier spend across entities
+      - '…and any question, on the same certified model'
+
+cio:
+  eyebrow: For your CIO
+  title: Make the case to your CIO.
+  lead: Less risk, fewer specialists to hire, nothing to migrate. Your data never leaves your platform.
+  link: {text: Show your Finance team, url: /finance/}
+  items:
+    - [Runs on your data platform, 'Snowflake, Databricks, Fabric, Redshift or BigQuery.']
+    - [Fits your layers, 'encalis owns staging, intermediate, facts and dimensions. Your marts and Power BI stay yours.']
+    - [Knowledge on record, "Mappings, business rules and owners live in encalis, versioned and traceable. When someone leaves, the logic stays."]
+    - [Fixes bad data at the source, 'Your integration tools move data. encalis checks that what they move is right, and flags errors to their owner.']
+    - [Read-only by default, 'Corrections go back to source only with your approval, with a full audit trail.']
+    - [Isolated and role-based, 'A separate environment per customer, in our cloud or yours. People see only what their role allows. [ADD CERTIFICATIONS]']
+
+faq:
+  eyebrow: FAQ
+  title: Questions data leaders ask
+  items:
+    - q: Can't my team build this themselves?
+      a: "They could, given senior modellers, months of time and someone to maintain it after they move on. encalis starts from a standard model of facts and dimensions, runs the reconciliations and checks every day, and keeps every rule on record. Your team spends its time on the marts, dashboards and AI use cases your internal customers are asking for."
+    - q: Does this replace our data platform or our transformation tools?
+      a: 'No. encalis produces standard code on your own platform and delivers into your staging, intermediate, fact and dimension schemas. Your marts, Power BI models and GenBI build on top, as they do today.'
+    - q: 'What is the difference between master data, dimensions and facts?'
+      a: 'Master data is the governed, single version of a customer, product, supplier or entity across every source, with an owner. Dimensions are built from it to slice the numbers: without governed master data, every team builds its own and they drift apart. Facts are the transactions and measures, and they are only trustworthy when reconciled to a control total. encalis governs the first two and reconciles the third.'
+    - q: What do you validate against?
+      a: 'Facts are reconciled to a control total: the ledger, source balances or another total you trust. Dimensions are checked against business rules agreed with their owners and against the mapping tables your business already maintains.'
+    - q: Who runs it day to day?
+      a: 'encalis is software, and the agents do the daily work. Your own team runs it, trained by us; or a partner operates it for you; or our professional services help you build the team. Your choice, and you can change it later.'
+    - q: Will this make our GenBI work?
+      a: 'It removes the most common reason it fails. With one certified definition per fact and dimension, the same question gets the same answer, whichever tool or mart the assistant reads.'
+    - q: Will we be locked into encalis?
+      a: 'No. Models, mappings, rules and history stay on your platform, documented, and keep running without encalis. We want you to stay for the continuous validation, not because of a licence.'
+    - q: How fast are the first facts live?
+      a: Within [N] days for the first facts. Each further one reuses the same dimensions and rules, so it goes live faster.
+
+call:
+  eyebrow: Contact
+  title: Your facts and dimensions, certified.
+  lead: Tell us about your platform and your teams. In 30 minutes we will show how encalis maps your data to its standard model, certifies facts and dimensions, and keeps them right for every mart, dashboard and AI answer.
+  # Where the form posts to (your form service or CRM endpoint). Empty: the button does nothing yet.
+  action: ''
+  fields:
+    - {label: Name, name: name, type: text, autocomplete: name}
+    - {label: Work email, name: email, type: email, autocomplete: email}
+    - {label: Company, name: company, type: text, autocomplete: organization}
+    - {label: Data platform, name: platform, type: text, autocomplete: 'off'}
+  button: Book my walkthrough
+  # Reference quote shown under the intro, next to the form
+  quote: '[Reference quote from your customer, used with their permission.]'
+  quote_name: '[Name, role]'
+  quote_org: '[Industrial group, EUR 2bn+ revenue]'
+
+landingFooter:
+  text: encalis by Harnesi · Built by a former corporate finance professional and a team that has spent 15 years making the numbers of €2B industrial groups reconcile. [YOUR EMAIL] · [LINKEDIN]
+  note: Product names are trademarks of their respective owners.
+---
+{%- import "landing/macros.njk" as lp -%}
+
+<!-- Hero -->
+{{ lp.hero(hero, heroCards.data) }}
+
+<!-- The problem -->
+{{ lp.problem(problem) }}
+
+<!-- Solution -->
+{{ lp.solution(solution) }}
+
+<!-- Method -->
+{{ lp.method(method) }}
+
+<!-- Matrix -->
+{{ lp.matrix(matrix) }}
+
+<!-- The success criteria -->
+{{ lp.measured(measured) }}
+
+<!-- For your CIO -->
+{{ lp.grid(cio) }}
+
+<!-- FAQ -->
+{{ lp.faq(faq) }}
+
+<!-- Call -->
+{{ lp.call(call) }}

@@ -1,4 +1,4 @@
-{#- Shared sections of the encalis landing pages (/, /finance/, /information-technology/).
+{#- Shared sections of the encalis landing pages (/, /finance/, /data-analytics/, /readiness-scan/, /information-technology/).
     Each macro takes the matching block of a page's front matter.
     Text in [UPPERCASE BRACKETS] is highlighted as a placeholder by the `ph` filter. -#}
 
@@ -210,7 +210,8 @@
 {% endmacro %}
 
 {#- Matrix: rows of numbers or domains × columns of dimensions or systems, scored r/p/m/-.
-    Optional m.id (default the-certified-numbers) and m.head: [first column title, second column title]. -#}
+    Optional m.id (default the-certified-numbers), m.head: [first column title, second column title]
+    and m.link: {text, url}, a link shown under the legend. -#}
 {% macro matrix(m) %}
 {%- set cellLabels = { r: 'Ready', p: 'Needs preparation', m: 'Missing' } -%}
 <section id="{{ m.id or 'the-certified-numbers' }}" class="lp-section">
@@ -269,12 +270,13 @@
         <span class="mx-legend__item"><span class="cell add"></span>{{ m.legend.add }}</span>
       </div>
     </div>
+    {% if m.link %}<p class="more"><a href="{{ m.link.url }}">{{ m.link.text }} <span class="arrow">→</span></a></p>{% endif %}
 
   </div>
 </section>
 {% endmacro %}
 
-{#- Readiness scan: five questions and what you get. -#}
+{#- Readiness scan: five questions and what you get. Used on /readiness-scan/. -#}
 {% macro scan(s) %}
 <section id="scan" class="lp-section">
   <div class="wrap">

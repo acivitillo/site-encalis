@@ -4,7 +4,7 @@ description: encalis builds one validated customer, product and supplier list ac
 layout: landing
 permalink: /information-technology/index.html
 nav:
-  - {text: Start, url: '#top'}
+  - {text: For IT, url: '#top', switch: true}  # arrow opens navigation.landings
   - {text: The problem, url: '#the-problem'}
   - {text: The solution, url: '#the-solution'}
   - {text: The process, url: '#the-process'}
@@ -47,8 +47,8 @@ problem:
 
 solution:
   eyebrow: The solution
-  title: One validated master-data layer under every system.
-  lead: Agents validate master data once. Every application, integration and AI agent draws from the same records.
+  title: One validated layer between all your systems.
+  lead: 'Agents validate master data once, then sync it back to every system. Your applications integrate through one validated core, not point to point.'
   # Step labels above the diagram: Collect over the inputs, Validate over the centre, Distribute over the outputs
   flow_steps: ['01 · Collect', '02 · Validate', '03 · Distribute']
   sources_title: Your systems, every entity
@@ -59,19 +59,20 @@ solution:
     - [Salesforce, CRM]
     - [Plant systems, MES]
   sources_new: New acquisition
-  core_label: Golden master data
+  core_label: Validated data
   core_where: On your data platform
   core_lists: [One customer list, One product list, One supplier list]
   core_checks: [No duplicates across systems, Checked against your rules, Approved by data owners]
   core_agents: Agents validate every day
-  outputs_title: Your applications, integrations and AI
+  # The same systems as on the left, now in sync through the validated core, plus your AI
+  outputs_title: The same systems, in sync
   outputs:
+    - [SAP, 'Golden records synced back, with approval']
+    - [NetSuite, Same customer and product IDs as SAP]
+    - [Dynamics, One supplier list across entities]
+    - [Salesforce, Accounts matched to every ERP]
+    - [Plant systems, Materials matched to every ERP]
     - [AI assistants and agents, Grounded in records that are right]
-    - [Integrations, 'One mapping per system, not per pair']
-    - [ERP and CRM, 'Corrections back to source, with approval']
-    - [New applications, 'Go live on clean data, not a migration']
-    - [CPM and BI, 'One customer, product and entity list']
-    - [E-invoicing, Master data that clears first time]
 
 method:
   eyebrow: The process

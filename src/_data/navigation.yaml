@@ -1,16 +1,25 @@
 top:
   - text: For Finance
     url: /finance/
-  - text: For IT
-    url: /information-technology/
+  - text: For Data & Analytics
+    url: /data-analytics/
 bottom:
   - text: For Finance
     url: /finance/
-  - text: For IT
-    url: /information-technology/
+  - text: For Data & Analytics
+    url: /data-analytics/
+  - text: Readiness scan
+    url: /readiness-scan/
   - text: Insights
     url: /insights/
   - text: Imprint
     url: /imprint/
   - text: Privacy
     url: /privacy/
+
+# Landing-page switcher: the dropdown behind the first header item (For Finance / For Data & Analytics)
+landings:
+  - text: Finance
+    url: /finance/
+  - text: Data & Analytics
+    url: /data-analytics/

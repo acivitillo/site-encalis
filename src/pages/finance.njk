@@ -4,7 +4,7 @@ description: encalis brings every new legal entity into your CPM and daily book 
 layout: landing
 permalink: /finance/index.html
 nav:
-  - {text: Start, url: '#top'}
+  - {text: For Finance, url: '#top', switch: true}  # arrow opens navigation.landings
   - {text: The problem, url: '#the-problem'}
   - {text: The solution, url: '#the-solution'}
   - {text: The process, url: '#the-process'}
@@ -40,6 +40,7 @@ problem:
     - - Problems surface too late
       - - Gaps found at month-end, when it is too late to act
         - Figures corrected in the board pack the night before it goes out
+        - Errors copied from system to system by integrations, then fixed by hand in shadow processes
     - - Lacking data for ad-hoc analysis
       - - €500k of faulty product shipped before anyone noticed
         - €1m lost selling below cost
@@ -128,19 +129,7 @@ matrix:
     m: Missing today
     na: Not a way you slice it
     add: Yours to add
-  # The readiness scan has its own section, right after the matrix
-  scan:
-    eyebrow: Where we start
-    title: The readiness scan.
-    lead: 'Before anything goes live, encalis checks every cell of your matrix against five questions.'
-    meta: '[N] days · run by encalis agents on your data · [YOUR PRICE]'
-    items:
-      - [Sources, 'Which systems hold each number in each entity, and do they all report on time?']
-      - [Definitions, 'Does it mean the same thing everywhere? For example, when does an order count as booked?']
-      - [Master data, 'Are customers, products, plants and suppliers one list across the group, without duplicates?']
-      - [Reconciliation, 'Does it tie to your month-end close today, and by how much does it miss?']
-      - [Ownership, 'Who answers for each number, and who signs it off?']
-    get: 'Your readiness map, every cell scored, and a rollout plan: which numbers go live first, by when, and at what subscription price. Yours to keep, whether or not you subscribe.'
+  link: {text: Where do your numbers stand? Start with the readiness scan, url: /readiness-scan/}
 
 measured:
   eyebrow: The success criteria
@@ -165,7 +154,7 @@ cio:
   eyebrow: For your CIO
   title: Your CIO will say yes.
   lead: Nothing to migrate, nothing to replace. Your data never leaves your platform.
-  link: {text: Talking to your CIO?, url: /information-technology/}
+  link: {text: Talking to your data team?, url: /data-analytics/}
   items:
     - [Works alongside your systems, 'SAP, NetSuite, Dynamics, Salesforce, Concur and others.']
     - [Runs on your data platform, 'Snowflake, Databricks, BigQuery or Fabric.']
@@ -233,13 +222,10 @@ landingFooter:
 <!-- Matrix -->
 {{ lp.matrix(matrix) }}
 
-<!-- Readiness scan -->
-{{ lp.scan(matrix.scan) }}
-
 <!-- The success criteria -->
 {{ lp.measured(measured) }}
 
-<!-- For IT -->
+<!-- For your CIO -->
 {{ lp.grid(cio) }}
 
 <!-- FAQ -->

@@ -477,6 +477,10 @@ body.landing {
     gap: 18px;
     font-size: 14px;
   }
+  .landing .nav-links a {
+    padding: 5px 8px;
+    margin: -5px -8px;
+  }
   .lp-header__inner {
     gap: 24px;
   }
@@ -486,6 +490,77 @@ body.landing {
   color: var(--lp-text);
 }
 .landing .nav-links a:hover {
+  color: var(--lp-accent);
+}
+/* current section: tinted pill, negative margin so the highlight does not shift the menu */
+.landing .nav-links a {
+  padding: 6px 11px;
+  margin: -6px -11px;
+  border-radius: 2px;
+  transition: background-color 0.2s, color 0.2s;
+}
+.landing .nav-links a[aria-current] {
+  background: var(--lp-accent-tint);
+  color: var(--lp-accent);
+}
+:root[data-style='saas'] .landing .nav-links a {
+  border-radius: 999px;
+}
+
+/* "For …" + arrow: the link goes to this page's hero, the arrow opens the page switcher */
+.nav-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-switch__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--lp-text);
+  cursor: pointer;
+}
+.nav-switch__toggle:hover,
+.nav-switch__toggle[aria-expanded='true'] {
+  background: var(--lp-accent-tint);
+  color: var(--lp-accent);
+}
+.nav-switch__toggle svg {
+  transition: transform 0.2s;
+}
+.nav-switch__toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.nav-switch__menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -11px;
+  z-index: 30;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--lp-bg);
+  border: 1px solid var(--lp-line);
+  box-shadow: 0 12px 32px -12px var(--lp-shadow);
+}
+:root[data-style='saas'] .nav-switch__menu {
+  border-radius: 14px;
+}
+.landing .nav-switch__menu a {
+  display: block;
+  margin: 0;
+  padding: 9px 12px;
+}
+.landing .nav-switch__menu a[aria-current] {
+  background: var(--lp-accent-tint);
   color: var(--lp-accent);
 }
 .lp-header .btn {

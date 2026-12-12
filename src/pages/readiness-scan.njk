@@ -1,0 +1,98 @@
+---
+title: encalis · The readiness scan
+description: Before anything goes live, encalis agents run on your data and score every number you run the business on. You get a readiness map and a rollout plan, yours to keep whether or not you subscribe.
+layout: landing
+permalink: /readiness-scan/index.html
+nav:
+  - {text: The five questions, url: '#scan'}
+  - {text: How it runs, url: '#how-it-runs'}
+  - {text: FAQ, url: '#faq'}
+  - {text: For Finance, url: /finance/}
+  - {text: For Data & Analytics, url: /data-analytics/}
+header_cta: {text: Book a scan, url: '#call'}
+
+# Text in [UPPERCASE BRACKETS] is a placeholder: it renders highlighted until you replace it.
+
+hero:
+  eyebrow: Where we start
+  title: The readiness scan.
+  title_accent: Know where you stand before you commit.
+  lead: 'Before anything goes live, encalis agents run on your data and score every number you run the business on: ready to certify, needs preparation, or missing today. You get a readiness map and a rollout plan, yours to keep whether or not you subscribe.'
+  primary: {text: Book a readiness scan, url: '#call'}
+  secondary: {text: See the five questions, url: '#scan'}
+  strip: [Run by encalis agents on your data, Read-only access, Fixed scope and price]
+
+scan:
+  eyebrow: The five questions
+  title: Every cell of your matrix, scored.
+  lead: 'encalis compares your data with its standard facts and dimensions, and checks every number, by every way you slice it, against five questions.'
+  meta: '[N] days · run by encalis agents on your data · [YOUR PRICE]'
+  items:
+    - [Sources, 'Which systems hold each number in each entity, and do they all deliver on time?']
+    - [Fit to the model, 'Which of your numbers and dimensions map cleanly to the encalis standard model, which need work, and which are missing?']
+    - [Definitions, 'Does it mean the same thing everywhere? For example, when does an order count as booked, and is a customer the sold-to, the ship-to or the legal entity?']
+    - [Reconciliation, 'Does each number tie to its control total, from the ledger to source balances, and by how much does it miss today?']
+    - [Ownership, 'Who answers for each number and each dimension, and who signs it off?']
+  get: 'Your readiness map, every cell scored, and a rollout plan: which numbers go live first, for which teams, reports and AI use cases, by when, and at what subscription price. Yours to keep, whether or not you subscribe.'
+
+how:
+  id: how-it-runs
+  eyebrow: How it runs
+  title: The agents do the analysis.
+  lead: Your people answer a few questions and review the result. Nothing changes in your systems.
+  items:
+    - [Read-only access, 'Your IT team grants read-only access to the sources, or encalis runs on your own data platform. Nothing changes in your ERPs or CRMs.']
+    - [Agents do the analysis, 'They profile every source, map it to the standard model and reconcile it to its control totals.']
+    - [A few hours from your experts, 'One owner per area answers questions on definitions and rules: about [N] hours each, in total.']
+    - [A readout, not a binder, 'We walk Finance, Data and IT through the map and the plan together, so everyone agrees on where to start.']
+
+faq:
+  eyebrow: FAQ
+  title: Questions about the scan
+  items:
+    - q: Who is the scan for?
+      a: 'For Finance and for data and analytics teams. It is the same scan: Finance sees the result by number and entity, data teams by fact and dimension.'
+    - q: What does it cost?
+      a: '[YOUR PRICE], fixed, for the scope we agree up front. No day rates.'
+    - q: What do we need to provide?
+      a: 'Read-only access to the sources in scope, and one contact per area to answer questions on definitions and rules: about [N] hours each.'
+    - q: What happens after the scan?
+      a: 'You decide. The rollout plan says which numbers go live first, by when and at what subscription price. The map and the plan are yours to keep, whether or not you subscribe.'
+
+call:
+  eyebrow: Contact
+  title: Start with the readiness scan.
+  lead: 'Tell us about your group and your systems. In 30 minutes we will agree the scope of your scan: which entities, systems and numbers, and when you get the results.'
+  # Where the form posts to (your form service or CRM endpoint). Empty: the button does nothing yet.
+  action: ''
+  fields:
+    - {label: Name, name: name, type: text, autocomplete: name}
+    - {label: Work email, name: email, type: email, autocomplete: email}
+    - {label: Company, name: company, type: text, autocomplete: organization}
+    - {label: Number of legal entities, name: entities, type: text, autocomplete: 'off'}
+  button: Book my scan
+  # Reference quote shown under the intro, next to the form
+  quote: '[Reference quote from your customer, used with their permission.]'
+  quote_name: '[Name, role]'
+  quote_org: '[Industrial group, EUR 2bn+ revenue]'
+
+landingFooter:
+  text: encalis by Harnesi · Built by a former corporate finance professional and a team that has spent 15 years making the numbers of €2B industrial groups reconcile. [YOUR EMAIL] · [LINKEDIN]
+  note: Product names are trademarks of their respective owners.
+---
+{%- import "landing/macros.njk" as lp -%}
+
+<!-- Hero -->
+{{ lp.hero(hero) }}
+
+<!-- The five questions -->
+{{ lp.scan(scan) }}
+
+<!-- How it runs -->
+{{ lp.grid(how) }}
+
+<!-- FAQ -->
+{{ lp.faq(faq) }}
+
+<!-- Call -->
+{{ lp.call(call) }}
