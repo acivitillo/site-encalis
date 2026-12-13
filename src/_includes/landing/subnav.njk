@@ -1,0 +1,68 @@
+{#- Section bar under the header: this page's sections. From front matter: `subnav_title` and
+    `subnav` (a list of {text, url} with in-page anchors). Pages without `subnav` get no bar.
+    "Start" (the hero, #top) comes first. Past the start, <html> gets .is-past-start: the header
+    slides away and the call to action (`header_cta`) appears at the end of this bar. -#}
+{%- set subnavCta = header_cta or { text: meta.book_call, url: meta.book_call_link } -%}
+{%- if subnav %}
+<nav class="lp-subnav" aria-label="On this page">
+  <div class="lp-subnav__inner">
+    <a href="#top" class="lp-subnav__title">{{ subnav_title or title }}</a>
+    <div class="lp-subnav__links">
+      <a href="#top">Start</a>
+      {%- for item in subnav %}
+        <a href="{{ item.url }}">{{ item.text }}</a>
+      {%- endfor %}
+    </div>
+    {%- if subnavCta.url %}<a href="{{ subnavCta.url }}" class="lp-subnav__cta" tabindex="-1">{{ subnavCta.text }}</a>{% endif %}
+  </div>
+</nav>
+{#- Keeps the link of the section in view highlighted: set on click, then followed on scroll. -#}
+<script>
+  (() => {
+    const links = [...document.querySelectorAll('.lp-subnav__links a[href^="#"]')];
+    if (!links.length) return;
+    const root = document.documentElement;
+    const cta = document.querySelector('.lp-subnav__cta');
+    // the line a section must cross to count as current: just under the section bar alone,
+    // so it does not move when the header slides away
+    const line = () => document.querySelector('.lp-subnav').offsetHeight + 24;
+    let lockUntil = 0;
+    const select = link => links.forEach(a => a === link ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+    // the section in view: the last one whose top has crossed the line; above all of them, Start
+    const inView = () => {
+      // looked up here, not once up front: this script runs before the sections below are parsed
+      // at the very bottom the last sections can never reach the bar: pick the last one in view
+      const atBottom = innerHeight + scrollY >= root.scrollHeight - 2;
+      let current = links[0];
+      links.slice(1).forEach(a => {
+        const t = document.getElementById(a.hash.slice(1));
+        if (t && t.getBoundingClientRect().top <= (atBottom ? innerHeight - 80 : line())) current = a;
+      });
+      return current;
+    };
+    // header only at the start; follows the scroll position, even while a clicked link is locked
+    const setPastStart = () => {
+      const past = inView() !== links[0];
+      if (past === root.classList.contains('is-past-start')) return;
+      root.classList.toggle('is-past-start', past);
+      if (cta) cta.tabIndex = past ? 0 : -1;
+      // an open menu in the header would hang off screen: close it
+      if (past) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    };
+    const spy = () => {
+      setPastStart();
+      if (Date.now() < lockUntil) return;
+      select(inView());
+    };
+    links.forEach(a => a.addEventListener('click', () => {
+      select(a);
+      lockUntil = Date.now() + 1200; // let the smooth scroll finish before following the page again
+    }));
+    addEventListener('scrollend', () => { lockUntil = 0; spy(); });
+    addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+    const fromHash = links.find(a => a.hash === location.hash);
+    if (fromHash) select(fromHash);
+    addEventListener('DOMContentLoaded', () => fromHash || spy());
+  })();
+</script>
+{%- endif %}

@@ -1,7 +1,7 @@
 {% set assetHash = helpers.random() %}
 
 <!doctype html>
-<html lang="{{ meta.lang }}">
+<html lang="{{ meta.lang }}"{% if brand.palette and brand.palette != "classic" %} data-palette="{{ brand.palette }}"{% endif %}{% if brand.style and brand.style != "classic" %} data-style="{{ brand.style }}"{% endif %}>
   <!-- The order of elements in the head follows recommendations by Harry Roberts. learn more here: https://www.youtube.com/watch?v=MHyAOZ45vnU -->
 
   <head>
@@ -29,6 +29,8 @@
     <!-- 5 CSS  -->
     <!-- <link rel="stylesheet" href="/assets/css/global.css?{{ assetHash }}" /> -->
     {% include "head/css-inline.njk" %}
+    <!-- the encalis site header, shared with the landing pages -->
+    <style>{% include "css/landing-tokens.css" %}{% include "css/site-header.css" %}</style>
 
     <!-- 6 preloads  -->
     {% include "head/preloads.njk" %}
@@ -44,7 +46,8 @@
   </head>
 
   <body class="{{ layout }} {{ bodyClass }}">
-    {% include "partials/header.njk" %}
+    <a href="#main" class="skip-link">{{ meta.skipContent }}</a>
+    {% include "partials/site-header.njk" %}
 
     <main id="main" class="{{ mainClass }}" data-pagefind-body>
       {%- if draft -%}

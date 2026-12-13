@@ -3,11 +3,12 @@ title: encalis · One set of numbers the whole group trusts
 description: encalis connects every entity's systems, certifies the numbers against the ledger and keeps them right every day, on your own data platform. For Finance and for Data & Analytics.
 layout: landing
 permalink: /index.html
-# Single-screen page: hero only. No header bar (the wordmark sits above the eyebrow) and no footer;
+# Single-screen page: the site header and the hero, no footer;
 # the footer with contact and legal links is on /finance/ and /data-analytics/.
 bodyClass: landing--single
-hide_header: true
 hide_footer: true
+# No button in the header: the hero and the switcher card already have one
+header_cta: {text: '', url: ''}
 
 hero:
   eyebrow: For multi-entity groups
@@ -37,7 +38,6 @@ switcher:
 <section id="top" class="hero hero--home">
   <div class="hero__grid">
     <div class="hero__copy">
-      <a href="/" class="wordmark home-brand" aria-label="{{ meta.siteName }}">{% include "landing/wordmark.njk" %}</a>
       {{ lp.eyebrow(hero.eyebrow) }}
       <h1>{{ hero.title }} <em>{{ hero.title_accent }}</em></h1>
       <p class="hero__lead">{{ hero.lead }}</p>

@@ -1,0 +1,378 @@
+/* encalis site header (every page) and section bar (long landing pages).
+   Self-contained: it does not rely on the landing or theme CSS, so both layouts can load it.
+   Tokens come from landing-tokens.css. Menu items: src/_data/navigation.yaml (top). */
+
+/* ---------- wordmark ---------- */
+
+.wordmark {
+  font-family: var(--lp-serif);
+  font-weight: 500;
+  font-size: 30px;
+  letter-spacing: -0.012em;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--lp-ink) !important;
+}
+.wordmark .dotless {
+  position: relative;
+  display: inline-block;
+}
+.wordmark .dotless i {
+  position: absolute;
+  left: 50%;
+  top: -0.12em;
+  width: 0.115em;
+  height: 0.115em;
+  background: var(--lp-dot);
+  transform: translateX(-50%);
+}
+
+/* ---------- header ---------- */
+
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  font-family: var(--lp-sans);
+  background: var(--lp-header-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-header__inner {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--lp-gutter);
+  min-height: 72px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.lp-header ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-nav {
+  margin-left: auto;
+}
+.lp-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.lp-nav__item {
+  position: relative;
+}
+.lp-header .lp-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -6px -11px;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--lp-text);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.lp-header .lp-nav__link:hover {
+  color: var(--lp-accent);
+}
+.lp-header .lp-nav__link[aria-current],
+.lp-header .lp-nav__link[data-active] {
+  color: var(--lp-accent);
+}
+.lp-header .lp-nav__toggle[aria-expanded='true'] {
+  background: var(--lp-accent-tint);
+  color: var(--lp-accent);
+}
+.lp-nav__toggle svg {
+  transition: transform 0.2s;
+}
+.lp-nav__toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+:root[data-style='saas'] .lp-header .lp-nav__link {
+  border-radius: 999px;
+}
+
+/* dropdown */
+.lp-nav__menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -11px;
+  z-index: 50;
+  min-width: 260px;
+  padding: 6px !important;
+  background: var(--lp-bg);
+  border: 1px solid var(--lp-line);
+  box-shadow: 0 12px 32px -12px var(--lp-shadow);
+}
+:root[data-style='saas'] .lp-nav__menu {
+  border-radius: 14px;
+}
+.lp-header .lp-nav__sublink {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 2px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--lp-ink);
+}
+:root[data-style='saas'] .lp-header .lp-nav__sublink {
+  border-radius: 8px;
+}
+.lp-nav__sublink span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--lp-muted);
+}
+.lp-header .lp-nav__sublink:hover,
+.lp-header .lp-nav__sublink[aria-current] {
+  background: var(--lp-accent-tint);
+  color: var(--lp-accent);
+}
+
+/* call to action */
+.lp-header .lp-header__cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid var(--lp-btn);
+  background: var(--lp-btn);
+  font-family: var(--lp-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+  color: var(--lp-bg) !important;
+}
+.lp-header .lp-header__cta:hover {
+  background: var(--lp-btn-hover);
+  border-color: var(--lp-btn-hover);
+}
+:root[data-style='saas'] .lp-header .lp-header__cta {
+  border-radius: var(--lp-r);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.18),
+    0 10px 24px -14px var(--lp-shadow);
+}
+
+/* phone menu button: hidden on wide screens */
+.lp-header .lp-menu-toggle {
+  display: none;
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--lp-line);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--lp-sans);
+  font-size: 14px;
+  color: var(--lp-ink);
+  cursor: pointer;
+}
+:root[data-style='saas'] .lp-header .lp-menu-toggle {
+  border-radius: 999px;
+}
+
+@media (max-width: 1240px) {
+  .lp-header__inner {
+    gap: 24px;
+  }
+  .lp-nav__list {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 960px) {
+  .lp-header__inner {
+    gap: 12px;
+  }
+  .lp-header .lp-menu-toggle {
+    display: inline-block;
+  }
+  .lp-header .lp-header__cta {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  /* the menu opens as a panel under the header */
+  .lp-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 12px var(--lp-gutter) 20px;
+    background: var(--lp-bg);
+    border-bottom: 1px solid var(--lp-line);
+    box-shadow: 0 16px 32px -20px var(--lp-shadow);
+  }
+  .lp-nav[data-open] {
+    display: block;
+  }
+  .lp-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .lp-header .lp-nav__link {
+    margin: 0;
+    padding: 12px 0;
+    font-size: 16px;
+  }
+  .lp-nav__toggle svg {
+    display: none;
+  }
+  .lp-header .lp-nav__toggle[aria-expanded='true'] {
+    background: none;
+  }
+  /* sub-items are always listed on phones */
+  .lp-nav__menu,
+  .lp-nav__menu[hidden] {
+    display: block;
+    position: static;
+    min-width: 0;
+    padding: 0 0 8px 14px !important;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .lp-header .lp-nav__sublink {
+    padding: 8px 0;
+  }
+  .lp-header .lp-nav__sublink:hover,
+  .lp-header .lp-nav__sublink[aria-current] {
+    background: none;
+  }
+}
+
+/* ---------- section bar: this page's sections, under the header ---------- */
+
+/* pages with a section bar: no line between the two bars, and past the start (the hero)
+   the header slides away and the section bar moves to the top (class set by subnav.njk) */
+:root.has-subnav .lp-header {
+  border-bottom-color: transparent;
+  transition: transform 0.25s ease;
+}
+:root.has-subnav.is-past-start .lp-header {
+  transform: translateY(-100%);
+}
+.lp-subnav {
+  position: sticky;
+  top: 73px;
+  z-index: 30;
+  transition: top 0.25s ease;
+  font-family: var(--lp-sans);
+  background: var(--lp-header-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-subnav__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--lp-gutter);
+  min-height: 43px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.lp-subnav .lp-subnav__title {
+  flex: none;
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--lp-accent);
+}
+.lp-subnav__links {
+  display: flex;
+  /* pills sit inside the box (it scrolls, so anything outside is clipped);
+     the negative margin keeps the last word lined up with the header's right edge */
+  gap: 6px;
+  margin-left: auto;
+  margin-right: -9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lp-subnav .lp-subnav__links a {
+  padding: 4px 9px;
+  border-radius: 2px;
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--lp-text);
+  transition: background-color 0.2s, color 0.2s;
+}
+:root[data-style='saas'] .lp-subnav .lp-subnav__links a {
+  border-radius: 999px;
+}
+.lp-subnav .lp-subnav__links a:hover {
+  color: var(--lp-accent);
+}
+.lp-subnav .lp-subnav__links a[aria-current] {
+  background: var(--lp-accent-tint);
+  color: var(--lp-accent);
+}
+:root.is-past-start .lp-subnav {
+  top: 0;
+}
+/* the call to action joins the section bar once the header is gone */
+.lp-subnav .lp-subnav__cta {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--lp-btn);
+  background: var(--lp-btn);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--lp-bg) !important;
+  /* out of the layout at the start, so the links keep their place under the header */
+  display: none;
+}
+.lp-subnav .lp-subnav__cta:hover {
+  background: var(--lp-btn-hover);
+  border-color: var(--lp-btn-hover);
+}
+:root[data-style='saas'] .lp-subnav .lp-subnav__cta {
+  border-radius: var(--lp-r);
+}
+:root.is-past-start .lp-subnav .lp-subnav__links {
+  margin-right: 0;
+}
+:root.is-past-start .lp-subnav .lp-subnav__cta {
+  display: inline-block;
+  animation: lp-fade-in 0.25s ease;
+}
+@keyframes lp-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 960px) {
+  .lp-subnav__inner {
+    gap: 16px;
+  }
+  .lp-subnav__links {
+    margin-left: -9px;
+  }
+}

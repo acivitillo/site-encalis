@@ -1,0 +1,272 @@
+/* encalis design tokens: fonts, colours per palette, radii for the saas style.
+   Loaded by every layout (landing and theme pages), before site-header.css and landing.css.
+   Palette and style are chosen in src/_data/brand.yaml. */
+
+@import '../global/base/fonts.css';
+
+:root {
+  --lp-accent: #2f5f94;
+  --lp-accent-light: #5b8fc7;
+  --lp-accent-tint: #e8eef5;
+  --lp-ink: #111827;
+  --lp-text: #3a3f4a;
+  --lp-muted: #6f6a63;
+  --lp-na: #8f8a82;
+  --lp-bg: #fbfaf7;
+  --lp-bg-alt: #f3f1ec;
+  --lp-line: #dedad2;
+  --lp-line-soft: #e9e6df;
+  --lp-dark-text: #b8bec9;
+  --lp-dark-line: #2b3240;
+  --lp-amber: #b7832f;
+  --lp-amber-tint: #f6eedf;
+  --lp-red: #a24a3a;
+  --lp-red-tint: #f4e5e1;
+  --lp-serif: 'Source Serif 4', Georgia, serif;
+  --lp-sans: Geist, system-ui, sans-serif;
+  --lp-mono: 'Geist Mono', ui-monospace, monospace;
+  --lp-gutter: clamp(20px, 4vw, 48px);
+  --lp-dark-bg: var(--lp-ink);
+  --lp-accent-2: var(--lp-accent);
+  --lp-accent-2-light: var(--lp-accent-light);
+  --lp-btn: var(--lp-ink);
+  --lp-btn-hover: var(--lp-accent-2);
+  --lp-em: var(--lp-accent);
+  --lp-tile: var(--lp-accent);
+  --lp-chart-line: var(--lp-accent-2);
+  --lp-dot: var(--lp-accent-2);
+  --lp-solid: var(--lp-ink);
+  --lp-data: var(--lp-accent);
+  --lp-header-bg: rgba(251, 250, 247, 0.92);
+  --lp-shadow: var(--lp-shadow);
+  --lp-dark-ph-bg: rgba(91, 143, 199, 0.18);
+  --lp-dark-ph: #cfe0f3;
+}
+
+/* Palettes. The block above is the original "classic" palette (navy ink, blue accent, warm paper).
+   The active palette is chosen in src/_data/brand.yaml; "classic" uses the defaults above. */
+
+/* "teal": Stormy Teal → Deep Purple swatch. Deep Space Blue ink, Stormy Teal accent for data and
+   headlines, Deep Purple second accent for labels, chart line, tabs and hovers; cool paper; dark bands
+   blended from Dark Teal to Midnight Violet. */
+:root[data-palette='teal'],
+:root[data-palette='violet'] {
+  --lp-accent: #006466;
+  --lp-accent-light: #7cc5c1;
+  --lp-accent-tint: #e2efee;
+  --lp-ink: #212f45;
+  --lp-text: #34404e;
+  --lp-muted: #5c6873;
+  --lp-na: #8b969d;
+  --lp-bg: #f7f9f9;
+  --lp-bg-alt: #edf2f2;
+  --lp-line: #d4dee0;
+  --lp-line-soft: #e4ebec;
+  --lp-dark-text: #b3c4ca;
+  --lp-dark-line: rgba(255, 255, 255, 0.12);
+  --lp-amber: #a87a2c;
+  --lp-amber-tint: #f4ede0;
+  --lp-red: #4d194d;
+  --lp-red-tint: #ece1ec;
+  --lp-accent-2: #4d194d;
+  --lp-accent-2-light: #d4abd2;
+  --lp-tile: #4d194d;
+  --lp-dark-bg: linear-gradient(120deg, #144552 0%, #1b3a4b 22%, #212f45 44%, #272640 64%, #3e1f47 84%, #4d194d 100%);
+  --lp-header-bg: rgba(247, 249, 249, 0.92);
+  --lp-shadow: rgba(33, 47, 69, 0.24);
+  --lp-dark-ph-bg: rgba(124, 197, 193, 0.16);
+  --lp-dark-ph: #cdeae8;
+}
+
+/* "plum": lavender #BF93E3, orchid #AA72B5, mauve #92548A, plum #783860, wine #5C1E3A.
+   Text ink is a near-black aubergine drawn from the wine; solid shapes (chart bars, score bars,
+   certified cells, buttons, dark panels) use a warm neutral black so the purples stay accents:
+   plum for headline accents, links and statuses, wine for hover and the highlight tile, mauve for
+   labels and the wordmark dot, lavender for the chart line and accents on dark. Warm rose-grey paper,
+   dark bands black → wine. */
+:root[data-palette='plum'] {
+  --lp-accent: #783860;
+  --lp-accent-light: #bf93e3;
+  --lp-accent-tint: #f3e8ef;
+  --lp-accent-2: #92548a;
+  --lp-accent-2-light: #d9bdf0;
+  --lp-em: #783860;
+  --lp-tile: #5c1e3a;
+  --lp-btn: #1c1a1b;
+  --lp-solid: #1c1a1b;
+  --lp-data: #1c1a1b;
+  --lp-btn-hover: #5c1e3a;
+  --lp-chart-line: #bf93e3;
+  --lp-dot: #92548a;
+  --lp-ink: #2a1a26;
+  --lp-text: #3e3139;
+  --lp-muted: #6e6169;
+  --lp-na: #9a8e95;
+  --lp-bg: #faf8f7;
+  --lp-bg-alt: #f3eef0;
+  --lp-line: #e0d6db;
+  --lp-line-soft: #ece5e8;
+  --lp-dark-text: #d4c1cc;
+  --lp-dark-line: rgba(255, 255, 255, 0.12);
+  --lp-amber: #a87a2c;
+  --lp-amber-tint: #f4ede0;
+  --lp-red: #aa72b5;
+  --lp-red-tint: #efe3f2;
+  --lp-dark-bg: linear-gradient(120deg, #1c1a1b 0%, #231a1f 45%, #5c1e3a 100%);
+  --lp-header-bg: rgba(250, 248, 247, 0.92);
+  --lp-shadow: rgba(28, 26, 27, 0.22);
+  --lp-dark-ph-bg: rgba(191, 147, 227, 0.2);
+  --lp-dark-ph: #ecdcf8;
+}
+
+/* "sea": one tonal scale from slate #14323C through #375F64, #608F8B and #91C2B0 to mint #C9F6D5.
+   Slate ink and buttons, #375F64 for data, links, labels and the highlight tile, #608F8B for headline
+   accents and the wordmark dot, #91C2B0 / mint for the chart line and accents on dark, mint-tinted
+   placeholders, dark bands slate → #375F64. */
+:root[data-palette='sea'] {
+  --lp-accent: #375f64;
+  --lp-accent-light: #91c2b0;
+  --lp-accent-tint: #e1f3e6;
+  --lp-accent-2: #375f64;
+  --lp-accent-2-light: #c9f6d5;
+  --lp-em: #608f8b;
+  --lp-tile: #375f64;
+  --lp-btn-hover: #375f64;
+  --lp-chart-line: #91c2b0;
+  --lp-dot: #608f8b;
+  --lp-ink: #14323c;
+  --lp-text: #2e3d41;
+  --lp-muted: #5a6a6b;
+  --lp-na: #8a9895;
+  --lp-bg: #f6f8f7;
+  --lp-bg-alt: #edf2ef;
+  --lp-line: #d2dcd8;
+  --lp-line-soft: #e3eae6;
+  --lp-dark-text: #b4cac6;
+  --lp-dark-line: rgba(255, 255, 255, 0.12);
+  --lp-amber: #a87a2c;
+  --lp-amber-tint: #f4ede0;
+  --lp-red: #608f8b;
+  --lp-red-tint: #dcebe6;
+  --lp-dark-bg: linear-gradient(120deg, #14323c 0%, #1f454c 55%, #375f64 100%);
+  --lp-header-bg: rgba(246, 248, 247, 0.92);
+  --lp-shadow: rgba(20, 50, 60, 0.22);
+  --lp-dark-ph-bg: rgba(145, 194, 176, 0.18);
+  --lp-dark-ph: #c9f6d5;
+}
+
+/* "indigo": slate #14323C, deep blue #1C4A67, blue #385E96, periwinkle #636FC4, lavender #987DEC.
+   Slate ink and buttons (blue on hover), blue for headline accents and certified data, periwinkle as
+   the second accent (labels, wordmark dot, tabs), lavender for the chart line and accents on dark,
+   deep blue highlight tile, cool paper, dark bands slate → deep blue → blue. */
+:root[data-palette='indigo'] {
+  --lp-accent: #385e96;
+  --lp-accent-light: #a99bf0;
+  --lp-accent-tint: #e5eaf4;
+  --lp-accent-2: #636fc4;
+  --lp-accent-2-light: #c3b5f7;
+  --lp-em: #385e96;
+  --lp-tile: #1c4a67;
+  --lp-btn-hover: #385e96;
+  --lp-chart-line: #987dec;
+  --lp-dot: #636fc4;
+  --lp-ink: #14323c;
+  --lp-text: #2f3a47;
+  --lp-muted: #5d6674;
+  --lp-na: #8b93a0;
+  --lp-bg: #f7f8fa;
+  --lp-bg-alt: #eef0f5;
+  --lp-line: #d6dbe4;
+  --lp-line-soft: #e5e8ef;
+  --lp-dark-text: #b8c6d6;
+  --lp-dark-line: rgba(255, 255, 255, 0.12);
+  --lp-amber: #a87a2c;
+  --lp-amber-tint: #f4ede0;
+  --lp-red: #7b62d6;
+  --lp-red-tint: #ebe5fb;
+  --lp-dark-bg: linear-gradient(120deg, #14323c 0%, #1c4a67 55%, #385e96 100%);
+  --lp-header-bg: rgba(247, 248, 250, 0.92);
+  --lp-shadow: rgba(20, 50, 60, 0.22);
+  --lp-dark-ph-bg: rgba(152, 125, 236, 0.2);
+  --lp-dark-ph: #e3dafc;
+}
+
+/* "slate": deep green #003536, slate #14323C, sage #52776A, grey-blue #7FA6B4, aubergine #37314F.
+   Slate ink and buttons (deep green on hover), sage for headline accents, wordmark dot and certified
+   data, grey-blue chart line, aubergine as the quiet second accent (labels, highlight tile, gaps),
+   stone paper, dark bands deep green → slate → aubergine. */
+:root[data-palette='slate'] {
+  --lp-accent: #52776a;
+  --lp-accent-light: #7fa6b4;
+  --lp-accent-tint: #e2ebe6;
+  --lp-accent-2: #37314f;
+  --lp-accent-2-light: #bfb5d8;
+  --lp-em: #52776a;
+  --lp-tile: #37314f;
+  --lp-btn-hover: #003536;
+  --lp-chart-line: #7fa6b4;
+  --lp-dot: #52776a;
+  --lp-ink: #14323c;
+  --lp-text: #2f3e42;
+  --lp-muted: #5c6a6a;
+  --lp-na: #8a9692;
+  --lp-bg: #f6f7f4;
+  --lp-bg-alt: #ecefea;
+  --lp-line: #d3dad5;
+  --lp-line-soft: #e3e8e3;
+  --lp-dark-text: #b6c9ce;
+  --lp-dark-line: rgba(255, 255, 255, 0.12);
+  --lp-amber: #a87a2c;
+  --lp-amber-tint: #f4ede0;
+  --lp-red: #37314f;
+  --lp-red-tint: #e7e4ee;
+  --lp-dark-bg: linear-gradient(120deg, #003536 0%, #14323c 50%, #37314f 100%);
+  --lp-header-bg: rgba(246, 247, 244, 0.92);
+  --lp-shadow: rgba(20, 50, 60, 0.22);
+  --lp-dark-ph-bg: rgba(127, 166, 180, 0.18);
+  --lp-dark-ph: #d6e6ec;
+}
+
+/* "violet": the teal palette with purple as the lead brand colour. A vivid violet, taken from the
+   swatch's Deep Purple, carries headline accents, buttons, labels and highlight tiles; teal stays
+   for data (certified cells, meters, statuses); dark bands run Space Indigo to Deep Purple. */
+:root[data-palette='violet'] {
+  --lp-accent-2: #7a1fa2;
+  --lp-accent-2-light: #d9a6f0;
+  --lp-em: #7a1fa2;
+  --lp-btn: #7a1fa2;
+  --lp-btn-hover: #4d194d;
+  --lp-tile: #4d194d;
+  --lp-ink: #1e1b2e;
+  --lp-text: #3a3848;
+  --lp-muted: #625f70;
+  --lp-bg: #faf9fb;
+  --lp-bg-alt: #f3f0f5;
+  --lp-line: #dcd6e0;
+  --lp-line-soft: #ebe7ee;
+  --lp-header-bg: rgba(250, 249, 251, 0.92);
+  --lp-shadow: rgba(39, 38, 64, 0.24);
+  --lp-dark-text: #c6bdd0;
+  --lp-dark-bg: linear-gradient(120deg, #212f45 0%, #272640 30%, #3e1f47 65%, #4d194d 100%);
+  --lp-dark-ph-bg: rgba(217, 166, 240, 0.16);
+  --lp-dark-ph: #ecd6f6;
+}
+
+:root[data-style='saas'] {
+  --lp-r-lg: 16px;
+  --lp-r: 10px;
+  --lp-r-sm: 6px;
+  --lp-glow-a: color-mix(in srgb, var(--lp-accent-light) 38%, transparent);
+  --lp-dots: color-mix(in srgb, var(--lp-ink) 13%, transparent);
+}
+
+/* height of the sticky top bars. --lp-chrome: what stays on screen while reading a section;
+   --lp-chrome-top: what shows above the hero. On pages with a section bar, the header shows only
+   at the start (the hero); further down only the section bar stays. */
+:root {
+  --lp-chrome: 73px;
+}
+:root.has-subnav {
+  --lp-chrome: 44px;
+  --lp-chrome-top: 117px;
+}

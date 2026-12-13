@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ meta.lang }}"{% if brand.palette and brand.palette != "classic" %} data-palette="{{ brand.palette }}"{% endif %}{% if brand.style and brand.style != "classic" %} data-style="{{ brand.style }}"{% endif %}>
+<html lang="{{ meta.lang }}"{% if subnav %} class="has-subnav"{% endif %}{% if brand.palette and brand.palette != "classic" %} data-palette="{{ brand.palette }}"{% endif %}{% if brand.style and brand.style != "classic" %} data-style="{{ brand.style }}"{% endif %}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
 
     {#- The landing page is a faithful port of the encalis design and carries its own CSS only,
         so the starter's global styles cannot change its look. Source: src/assets/css/local/landing.css -#}
-    <style>{% include "css/landing.css" %}</style>
+    <style>{% include "css/landing-tokens.css" %}{% include "css/site-header.css" %}{% include "css/landing.css" %}</style>
 
     {% include "head/preloads.njk" %}
     <link rel="preload" href="/assets/fonts/geist-mono/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -24,7 +24,7 @@
 
   <body class="landing {{ bodyClass }}">
     <a class="skip-link" href="#main">Skip to content</a>
-    {% if not hide_header %}{% include "landing/header.njk" %}{% endif %}
+    {% if not hide_header %}{% include "partials/site-header.njk" %}{% include "landing/subnav.njk" %}{% endif %}
     <main id="main" data-pagefind-body>
       {{ content | safe }}
     </main>

@@ -1,0 +1,71 @@
+{#- The site header, the same on every page. Menu: navigation.top in src/_data/navigation.yaml
+    (an item with `children` opens a dropdown). The button comes from the page's `header_cta`,
+    else the site default. Styles: src/assets/css/local/site-header.css. -#}
+{%- set headerCta = header_cta or { text: meta.book_call, url: meta.book_call_link } -%}
+{%- set here = page.url or '' -%}
+<header class="lp-header">
+  <div class="lp-header__inner">
+    <a href="/" class="wordmark" aria-label="{{ meta.siteName }}">{% include "landing/wordmark.njk" %}</a>
+    <button type="button" class="lp-menu-toggle" aria-expanded="false" aria-controls="lp-nav">Menu</button>
+    <nav id="lp-nav" class="lp-nav" aria-label="Main">
+      <ul class="lp-nav__list">
+        {%- for item in navigation.top %}
+          {%- if item.children %}
+            {%- set childUrls = [] %}
+            {%- for c in item.children %}{% if childUrls.push(c.url) %}{% endif %}{% endfor %}
+            <li class="lp-nav__item">
+              <button type="button" class="lp-nav__link lp-nav__toggle" aria-expanded="false" aria-controls="lp-nav-menu-{{ loop.index }}"{% if here in childUrls %} data-active{% endif %}>
+                {{ item.text }}
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <ul id="lp-nav-menu-{{ loop.index }}" class="lp-nav__menu" hidden>
+                {%- for c in item.children %}
+                  <li><a class="lp-nav__sublink" href="{{ c.url }}"{% if here == c.url %} aria-current="page"{% endif %}>{{ c.text }}{% if c.note %}<span>{{ c.note }}</span>{% endif %}</a></li>
+                {%- endfor %}
+              </ul>
+            </li>
+          {%- else %}
+            <li class="lp-nav__item">
+              <a class="lp-nav__link" href="{{ item.url }}"{% if here.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.text }}</a>
+            </li>
+          {%- endif %}
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- if headerCta.url %}
+      <a href="{{ headerCta.url }}" class="lp-header__cta">{{ headerCta.text }}</a>
+    {%- endif %}
+  </div>
+</header>
+{#- Dropdowns and the phone menu: open on click, close on outside click or Escape. -#}
+<script>
+  (() => {
+    const header = document.currentScript.previousElementSibling;
+    const nav = header.querySelector('.lp-nav');
+    const menuBtn = header.querySelector('.lp-menu-toggle');
+    const toggles = [...header.querySelectorAll('.lp-nav__toggle')];
+    const setMenu = (btn, open) => {
+      btn.setAttribute('aria-expanded', open);
+      document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+    };
+    toggles.forEach(btn => btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      toggles.forEach(t => setMenu(t, false));
+      setMenu(btn, open);
+    }));
+    menuBtn.addEventListener('click', () => {
+      const open = !nav.hasAttribute('data-open');
+      nav.toggleAttribute('data-open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.textContent = open ? 'Close' : 'Menu';
+    });
+    const closeAll = () => {
+      toggles.forEach(t => setMenu(t, false));
+      nav.removeAttribute('data-open');
+      menuBtn.setAttribute('aria-expanded', false);
+      menuBtn.textContent = 'Menu';
+    };
+    document.addEventListener('click', e => { if (!header.contains(e.target)) closeAll(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  })();
+</script>

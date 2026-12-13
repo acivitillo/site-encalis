@@ -1,8 +1,22 @@
+# Site header menu, the same on every page (src/_includes/partials/site-header.njk).
+# An item with `children` opens a dropdown; `note` is an optional second line under a child.
 top:
-  - text: For Finance
-    url: /finance/
-  - text: For Data & Analytics
-    url: /data-analytics/
+  - text: Solutions
+    children:
+      - text: For Finance
+        url: /finance/
+        note: Certified numbers for CFOs of multi-entity groups
+      - text: For Data & Analytics
+        url: /data-analytics/
+        note: One set of facts and dimensions for every team and AI
+  - text: Readiness scan
+    url: /readiness-scan/
+  # Hidden for now: uncomment to show
+  # - text: Case studies
+  #   url: /case-studies/
+  # - text: Insights
+  #   url: /insights/
+
 bottom:
   - text: For Finance
     url: /finance/
@@ -10,16 +24,12 @@ bottom:
     url: /data-analytics/
   - text: Readiness scan
     url: /readiness-scan/
-  - text: Insights
-    url: /insights/
+  # Hidden for now: uncomment to show
+  # - text: Case studies
+  #   url: /case-studies/
+  # - text: Insights
+  #   url: /insights/
   - text: Imprint
     url: /imprint/
   - text: Privacy
     url: /privacy/
-
-# Landing-page switcher: the dropdown behind the first header item (For Finance / For Data & Analytics)
-landings:
-  - text: Finance
-    url: /finance/
-  - text: Data & Analytics
-    url: /data-analytics/
