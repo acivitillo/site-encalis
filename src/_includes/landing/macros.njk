@@ -276,6 +276,86 @@
 </section>
 {% endmacro %}
 
+{#- Stack: the data layers left to right, who owns them (brackets on top), where people decide (◆),
+    and the way back to source (dashed return line). Data: owners [{text, span, accent}],
+    stages [{name, lines, owner, decide, core, items: [[name, note]]}], back {name, text, decide}. -#}
+{% macro stack(k) %}
+<section id="{{ k.id }}" class="lp-section stack-sec">
+  <div class="wrap">
+    {{ eyebrow(k.eyebrow) }}
+    <h2 class="h2">{{ k.title }}</h2>
+    <p class="lead">{{ k.lead }}</p>
+    <div class="stack">
+      {%- for o in k.owners %}
+        <p class="stack__owner{% if o.accent %} stack__owner--accent{% endif %}" style="grid-column: span {{ o.span }}">{{ o.text }}</p>
+      {%- endfor %}
+      {%- for st in k.stages %}
+        <div class="st{% if st.core %} st--core{% endif %}">
+          <p class="st__owner">{{ st.owner }}</p>
+          <p class="st__name">{{ st.name }}</p>
+          {%- if st.items %}
+            <ul class="st__items">
+              {%- for it in st.items %}<li><b>{{ it[0] }}</b><span>{{ it[1] }}</span></li>{%- endfor %}
+            </ul>
+          {%- endif %}
+          {%- if st.lines %}
+            <ul class="st__lines">
+              {%- for l in st.lines %}<li>{{ l }}</li>{%- endfor %}
+            </ul>
+          {%- endif %}
+          {%- if st.decide %}<p class="st__decide">{{ st.decide }}</p>{% endif %}
+        </div>
+      {%- endfor %}
+      {%- if k.back %}
+        <div class="stack__back">
+          <div class="stack__path" aria-hidden="true"></div>
+          <p class="stack__back-label"><span><b>↩ {{ k.back.name }}</b> {{ k.back.text }}</span>{% if k.back.decide %}<span class="st__decide">{{ k.back.decide }}</span>{% endif %}</p>
+        </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{#- Layers: who owns each layer of the data stack. Rows: {name, encalis, yours, own: e|y|s}
+    (own marks the owner's cell: e = encalis, y = your teams, s = shared); a row {divider: text} draws a band. -#}
+{% macro layers(l) %}
+<section id="{{ l.id }}" class="lp-section">
+  <div class="wrap">
+    {{ eyebrow(l.eyebrow) }}
+    <h2 class="h2">{{ l.title }}</h2>
+    <p class="lead">{{ l.lead }}</p>
+    <div class="mx-box">
+      <div class="mx-scroll">
+        <table class="mx ly" data-no-tablesaw>
+          <thead>
+            <tr>
+              {%- for h in l.head %}<th scope="col">{{ h }}</th>{% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for r in l.rows %}
+              {%- if r.divider %}
+                <tr class="ly-divider"><td colspan="3">{{ r.divider }}</td></tr>
+              {%- else %}
+                <tr>
+                  <th scope="row" class="k">{{ r.name }}</th>
+                  <td class="ly-who{% if r.own == 'e' or r.own == 's' %} own{% endif %}">{% if r.encalis %}{{ r.encalis }}{% else %}<span class="na">—</span>{% endif %}</td>
+                  <td class="ly-who{% if r.own == 'y' or r.own == 's' %} own{% endif %}">{% if r.yours %}{{ r.yours }}{% else %}<span class="na">—</span>{% endif %}</td>
+                </tr>
+              {%- endif %}
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="mx-legend">
+        <span class="mx-legend__item"><span class="cell ly-own"></span>{{ l.legend }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
 {#- Readiness scan: five questions and what you get. Used on /readiness-scan/. -#}
 {% macro scan(s) %}
 <section id="scan" class="lp-section">

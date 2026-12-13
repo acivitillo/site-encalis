@@ -2067,6 +2067,310 @@ body.landing {
   }
 }
 
+/* ---------- stack diagram (Data & Analytics): layers left to right, owners on top ---------- */
+
+.stack {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 0.85fr 1fr 1fr 1.4fr 1fr 1fr;
+  column-gap: 30px;
+}
+/* owner brackets above the layers */
+.stack__owner {
+  grid-row: 1;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--lp-na);
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-muted);
+}
+.stack__owner--accent {
+  color: var(--lp-accent);
+  border-color: var(--lp-accent);
+}
+.st {
+  grid-row: 2;
+  position: relative;
+  padding: 12px 14px 14px;
+  background: #fff;
+  border: 1px solid var(--lp-line);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.st__owner {
+  display: none;
+}
+.st__name {
+  margin: 0;
+  font-family: var(--lp-serif);
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--lp-ink);
+}
+.st ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.st__lines {
+  color: var(--lp-text);
+}
+.st__lines li + li {
+  margin-top: 2px;
+}
+/* where people decide */
+.st__decide {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--lp-accent);
+}
+.st__decide::before {
+  content: '◆';
+  margin-right: 6px;
+  font-size: 10px;
+}
+/* arrow from the previous layer */
+.st + .st::before {
+  content: '→';
+  position: absolute;
+  left: -23px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--lp-mono);
+  color: var(--lp-na);
+}
+/* the certified layer: dark, like the core of the solution diagram */
+.st--core {
+  background: var(--lp-dark-bg);
+  border-color: var(--lp-dark-bg);
+}
+.st--core .st__name {
+  color: var(--lp-bg);
+}
+.st__items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0;
+  border-top: 1px solid var(--lp-dark-line);
+}
+.st__items b {
+  font-weight: 500;
+  color: var(--lp-bg);
+}
+.st__items span {
+  color: var(--lp-dark-text);
+  text-align: right;
+}
+.st--core .st__decide {
+  color: var(--lp-accent-light);
+}
+.st--core + .st::before {
+  color: var(--lp-accent);
+}
+/* the way back: a line from the middle of the certified layer to the middle of the sources,
+   with a label on it. The path is placed from the column widths of .stack
+   (0.85 1 1 1.4 1 1 fr = 6.25fr, five 30px gaps): keep these numbers in step with it. */
+.stack {
+  --stack-gap: 30px;
+  --stack-free: calc(100% - 5 * var(--stack-gap));
+}
+.stack__back {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  position: relative;
+  height: 40px;
+  margin-bottom: 36px;
+}
+.stack__path {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* centre of column 1 → centre of column 4 */
+  left: calc(var(--stack-free) * 0.425 / 6.25);
+  width: calc(var(--stack-free) * 3.125 / 6.25 + 3 * var(--stack-gap));
+  border: 2px solid var(--lp-accent);
+  border-top: 0;
+}
+.stack__path::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: -2px;
+  border: 7px solid transparent;
+  border-bottom: 10px solid var(--lp-accent);
+  border-top: 0;
+}
+.stack__back-label {
+  position: absolute;
+  /* centred on the bottom of the path */
+  left: calc(var(--stack-free) * 0.425 / 6.25 + (var(--stack-free) * 3.125 / 6.25 + 3 * var(--stack-gap)) / 2);
+  top: 100%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  padding: 8px 20px 9px;
+  background: var(--lp-accent-tint);
+  border: 1.5px solid var(--lp-accent);
+  font-size: 15px;
+  color: var(--lp-ink);
+}
+.stack__back-label b {
+  margin-right: 8px;
+  font-family: var(--lp-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-accent);
+}
+.stack__back-label .st__decide {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+/* on a full-screen section, the diagram takes the height left under the heading */
+.st {
+  display: flex;
+  flex-direction: column;
+}
+.st__decide {
+  margin-top: auto;
+  padding-top: 10px;
+}
+@media (min-width: 961px) and (min-height: 640px) {
+  .landing main > section.stack-sec {
+    justify-content: flex-start;
+  }
+  .landing main > section.stack-sec > .wrap {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(20px, 3vh, 48px);
+  }
+  .stack-sec .stack {
+    flex: 1 1 auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    max-height: 760px;
+  }
+  .stack-sec .st {
+    padding: 18px 18px 18px;
+    font-size: 14.5px;
+  }
+  .stack-sec .st__name {
+    font-size: 21px;
+  }
+  .stack-sec .st ul {
+    margin-top: 14px;
+  }
+  .stack-sec .st__items li {
+    padding: 8px 0;
+  }
+}
+@media (max-width: 960px) {
+  .stack {
+    grid-template-columns: 1fr;
+  }
+  .stack__owner {
+    display: none;
+  }
+  .st {
+    grid-row: auto;
+    margin-top: 26px;
+  }
+  .st:first-of-type {
+    margin-top: 0;
+  }
+  .st__owner {
+    display: block;
+    margin: 0 0 2px;
+    font-family: var(--lp-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lp-muted);
+  }
+  .st--core .st__owner {
+    color: var(--lp-dark-text);
+  }
+  .st + .st::before {
+    content: '↓';
+    left: 50%;
+    top: -24px;
+    transform: none;
+  }
+  .stack__back {
+    grid-row: auto;
+    grid-column: 1;
+    height: auto;
+    margin: 20px 0 0;
+    border: 0;
+  }
+  .stack__path {
+    display: none;
+  }
+  .stack__back-label {
+    position: static;
+    transform: none;
+    align-items: flex-start;
+    white-space: normal;
+  }
+}
+
+/* ---------- layers table (Data & Analytics): who owns each layer ---------- */
+
+.ly {
+  min-width: 640px;
+}
+.ly td,
+.ly tbody th {
+  padding: 7px 14px;
+}
+.ly .k {
+  width: 24%;
+}
+.ly-who {
+  width: 38%;
+  font-size: 14px;
+  color: var(--lp-muted);
+}
+/* the owner's cell: a small square before the text, text in ink */
+.ly-who.own {
+  color: var(--lp-ink);
+}
+.ly-who.own::before,
+.cell.ly-own {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  vertical-align: 1px;
+  background: var(--lp-accent);
+}
+.cell.ly-own {
+  margin-right: 0;
+}
+.ly-divider td {
+  padding: 6px 14px;
+  font-family: var(--lp-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-accent);
+  background: var(--lp-bg);
+  border-top: 1px solid var(--lp-ink);
+  border-bottom: 1px solid var(--lp-ink);
+}
+
 /* ---------- cross-links between the CFO and CIO pages ---------- */
 
 .more {

@@ -7,6 +7,7 @@ nav:
   - {text: For Data & Analytics, url: '#top', switch: true}  # arrow opens navigation.landings
   - {text: The problem, url: '#the-problem'}
   - {text: The solution, url: '#the-solution'}
+  - {text: The how, url: '#the-how'}
   - {text: The standard model, url: '#the-standard-model'}
   - {text: The success criteria, url: '#the-success-criteria'}
   - {text: FAQ, url: '#faq'}
@@ -72,6 +73,52 @@ solution:
     - [GenBI and AI agents, One answer per question]
     - [Ad-hoc analysis, 'Any slice, on certified data']
 
+
+how:
+  id: the-how
+  eyebrow: The how
+  title: Who owns each layer.
+  lead: 'encalis builds and checks everything up to certified data, and feeds it back to your systems. Your teams build everything on top.'
+  # Brackets above the layers; span = how many layers each covers (6 in total)
+  owners:
+    - {text: Your systems, span: 1}
+    - {text: encalis agents, span: 3, accent: true}
+    - {text: Your teams, span: 2}
+  # owner shows on phones, where the brackets are hidden. decide = where your people step in (◆).
+  stages:
+    - {name: Sources, owner: Your systems, lines: ['ERP, CRM, MES', Mapping tables]}
+    - {name: Staging, owner: encalis agents, lines: [Every source as is, Read-only]}
+    - {name: Intermediate, owner: encalis agents, lines: [Mapped to the standard model, Errors found at the source], decide: You approve new mappings}
+    - name: Certified data
+      owner: encalis agents
+      core: true
+      items:
+        - [Master data, matched]
+        - [Facts, reconciled]
+        - [Dimensions, conformed]
+      decide: Data owners decide fixes
+    - {name: Marts, owner: Your teams, lines: ['Finance, Commercial, Supply Chain']}
+    - {name: Dashboards and GenBI, owner: Your teams, lines: ['Power BI, AI assistants, ad hoc']}
+  back: {name: Reverse ETL, text: 'Corrections and integrations, back to every system'}
+
+# The same section as a table (lp.layers). To switch back, render lp.layers(how_table) instead of lp.stack(how).
+how_table:
+  id: the-how
+  eyebrow: The how
+  title: Who owns each layer.
+  lead: 'encalis builds and checks everything up to certified facts and dimensions, and sends corrections back to source. Your teams build everything on top.'
+  head: [Layer, encalis agents, Your teams]
+  legend: Owns the layer
+  # own: e = encalis, y = your teams, s = shared. A {divider: text} row draws a band across the table.
+  rows:
+    - {name: Staging, encalis: 'Land every source as is, read-only', own: e}
+    - {name: Intermediate, encalis: 'Map to the standard model, find errors', yours: Approve new mappings, own: e}
+    - {name: Master data, encalis: 'Match customers, products, suppliers', yours: 'Set the rules, decide fixes', own: s}
+    - {name: Facts, encalis: Reconcile each to its control total, yours: Decide when a check fails, own: e}
+    - {name: Dimensions, encalis: 'Build from master data, conformed', own: e}
+    - {divider: 'The handover: certified data'}
+    - {name: Marts and dashboards, yours: 'Build marts, Power BI and GenBI', own: y}
+    - {name: Reverse ETL, encalis: Write corrections back to source, yours: Approve every write-back, own: s}
 
 matrix:
   id: the-standard-model
@@ -175,6 +222,9 @@ landingFooter:
 
 <!-- Solution -->
 {{ lp.solution(solution) }}
+
+<!-- The how -->
+{{ lp.stack(how) }}
 
 <!-- Matrix -->
 {{ lp.matrix(matrix) }}
